@@ -8,6 +8,19 @@ As an end user, the only breaking chages you care about in this log are renaming
 
 * **Fix: Convert `slot` from `HtmlProp` to `GlobalAttr`**
 
+#### v19.0.2 – Sep 2026
+
+* **Naming: Rename CSS `quotes` style prop to `quotesCss` to avoid interfering with Scala 3 macro authoring**
+* **Naming: Rename SVG `style` attr to `styleAttr`**
+* Build: Use [buildkit](https://github.com/raquo/buildkit) for dynamic versioning
+* Build: Set up scalafmt formatter
+
+#### v19.0.1 – Aug 2026
+
+* New: Add `openAttr` for dialog and details elements (Thanks, [@mahe-ymc](https://github.com/mahe-ymc)!)
+* **Fix: MathML `minsize` attr: rename to `minSize` and fix its DOM name to `minsize`**
+* Docs: Misc touch-ups incl. for MathML
+
 #### v19.0.0 – Jan 2026
 
 * **API: Upgrades for Laminar v18:**
@@ -25,8 +38,6 @@ As an end user, the only breaking chages you care about in this log are renaming
 * New: When obtained via ReflectedHtmlAttr, the props and attrs are now linked. This way you can tell which attr is reflected onto which prop, and vice versa.
 
 * New: `fontFeatureSettings.tnum` keyword
-
-* New: Add `openAttr` for dialog elements (Thanks, [@mahe-ymc](https://github.com/mahe-ymc)!)
 
 * New: Add `onReadyStateChange` event
 
