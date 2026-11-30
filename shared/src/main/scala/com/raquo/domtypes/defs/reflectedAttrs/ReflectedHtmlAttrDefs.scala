@@ -494,11 +494,10 @@ object ReflectedHtmlAttrDefs {
       propCodec = "DoubleAsIs",
       commentLines = List(
         "For use in &lt;meter&gt; tags.",
-        "",
-        "@see https://css-tricks.com/html5-meter-element/",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-high",
+        "https://css-tricks.com/html5-meter-element/",
       ),
     ),
 
@@ -619,11 +618,10 @@ object ReflectedHtmlAttrDefs {
       propCodec = "DoubleAsIs",
       commentLines = List(
         "For use in &lt;meter&gt; tags.",
-        "",
-        "@see https://css-tricks.com/html5-meter-element/",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-low",
+        "https://css-tricks.com/html5-meter-element/",
       ),
     ),
 
@@ -798,11 +796,10 @@ object ReflectedHtmlAttrDefs {
       propCodec = "DoubleAsIs",
       commentLines = List(
         "For use in &lt;meter&gt; tags.",
-        "",
-        "@see https://css-tricks.com/html5-meter-element/",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-optimum",
+        "https://css-tricks.com/html5-meter-element/",
       ),
     ),
 

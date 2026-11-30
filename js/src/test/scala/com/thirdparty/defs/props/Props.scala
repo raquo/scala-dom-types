@@ -345,9 +345,8 @@ trait Props {
   /**
     * For use in &lt;meter&gt; tags.
     *
-    * @see https://css-tricks.com/html5-meter-element/
-    *
-    * [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-high meter#attr-high @ MDN]]
+    *  - [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-high meter#attr-high @ MDN]]
+    *  - [[https://css-tricks.com/html5-meter-element/ html5-meter-element @ CSS-Tricks]]
     */
   lazy val high: Prop[Double] = doubleProp("high", reflectedAttrName = "high")
 
@@ -422,9 +421,8 @@ trait Props {
   /**
     * For use in &lt;meter&gt; tags.
     *
-    * @see https://css-tricks.com/html5-meter-element/
-    *
-    * [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-low meter#attr-low @ MDN]]
+    *  - [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-low meter#attr-low @ MDN]]
+    *  - [[https://css-tricks.com/html5-meter-element/ html5-meter-element @ CSS-Tricks]]
     */
   lazy val low: Prop[Double] = doubleProp("low", reflectedAttrName = "low")
 
@@ -529,9 +527,8 @@ trait Props {
   /**
     * For use in &lt;meter&gt; tags.
     *
-    * @see https://css-tricks.com/html5-meter-element/
-    *
-    * [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-optimum meter#attr-optimum @ MDN]]
+    *  - [[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attr-optimum meter#attr-optimum @ MDN]]
+    *  - [[https://css-tricks.com/html5-meter-element/ html5-meter-element @ CSS-Tricks]]
     */
   lazy val optimum: Prop[Double] = doubleProp("optimum", reflectedAttrName = "optimum")
 

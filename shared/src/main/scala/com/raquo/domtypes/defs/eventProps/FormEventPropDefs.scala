@@ -45,8 +45,7 @@ object FormEventPropDefs {
         "element is about to be modified. The event also applies to elements with",
         "contenteditable enabled, and to any element when designMode is turned on.",
         "",
-        "",
-        "@note IE does not support this event.",
+        "Note: IE does not support this event.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event",

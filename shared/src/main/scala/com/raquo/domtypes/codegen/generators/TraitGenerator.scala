@@ -148,6 +148,13 @@ abstract class TraitGenerator[Def](format: CodeFormatting) extends SourceGenerat
     } else {
       docUrls.map(urlDocLink(_, prefix = if (docUrls.size > 1) " - " else ""))
     }
+    // Scaladoc treats everything after a tag like `@see` as part of that tag,
+    // so a tag here would swallow the alias and doc lines that follow.
+    commentLines.find(_.trim.startsWith("@")).foreach { tagLine =>
+      throw new Exception(
+        s"Scaladoc tags are not supported in commentLines, use plain text instead: `${tagLine.trim}`"
+      )
+    }
     // Intersperse with empty lines between sections
     val lines = List(commentLines, aliasLines, docLines)
       .filter(_.nonEmpty)
@@ -166,6 +173,9 @@ abstract class TraitGenerator[Def](format: CodeFormatting) extends SourceGenerat
       s"$prefix[[$url $caption @ W3C]]"
     } else if (url.startsWith("https://css-tricks.com/snippets/css/a-guide-to-flexbox/")) {
       s"$prefix[[$url Guide to Flexbox @ CSS-Tricks]]"
+    } else if (url.startsWith("https://css-tricks.com")) {
+      val caption = url.stripSuffix("/").split('/').last
+      s"$prefix[[$url $caption @ CSS-Tricks]]"
     } else {
       fallbackDocLink(url, prefix)
     }

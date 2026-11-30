@@ -374,8 +374,7 @@ trait GlobalEventProps {
     * element is about to be modified. The event also applies to elements with
     * contenteditable enabled, and to any element when designMode is turned on.
     *
-    *
-    * @note IE does not support this event.
+    * Note: IE does not support this event.
     *
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event beforeinput_event @ MDN]]
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/InputEvent InputEvent @ MDN]]
@@ -725,8 +724,6 @@ trait GlobalEventProps {
     * `transitionend` event won't be generated. One way this can happen is by changing the value of the
     * `transition-property` attribute which applies to the target. Another is if the `display` attribute is set to
     * `none`.
-    *
-    * @see [[https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/ontransitionend MDN]]
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event transitionend_event @ MDN]]
     */
