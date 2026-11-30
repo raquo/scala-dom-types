@@ -67,5 +67,21 @@ object GlobalAttrDefs {
       ),
     ),
 
+    AttrDef(
+      tagType = AnyTagType,
+      scalaName = "slot",
+      domName = "slot",
+      namespace = None,
+      scalaValueType = "String",
+      codec = "StringAsIs",
+      reflectedProp = None, // #Note it's actually reflected (slot prop), but we don't support this here
+      commentLines = List(
+        "The slot global attribute assigns a slot in a shadow DOM shadow tree to an element.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot",
+      ),
+    ),
+
   )
 }

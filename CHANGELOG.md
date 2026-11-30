@@ -4,6 +4,10 @@
 
 As an end user, the only breaking chages you care about in this log are renamings or codec changes.
 
+#### TBD
+
+* **Fix: Convert `slot` from `HtmlProp` to `GlobalAttr`**
+
 #### v19.0.0 – Jan 2026
 
 * **API: Upgrades for Laminar v18:**

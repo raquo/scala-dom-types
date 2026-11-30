@@ -622,16 +622,6 @@ trait Props {
 
 
   /**
-    * The slot global attribute assigns a slot in a shadow DOM shadow tree to an element.
-    *
-    * MDN – https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot
-    *
-    * [[https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot slot @ MDN]]
-    */
-  lazy val slot: Prop[String] = stringProp("slot", reflectedAttrName = "slot")
-
-
-  /**
     * Defines whether the element may be checked for spelling errors.
     *
     * MDN – https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck

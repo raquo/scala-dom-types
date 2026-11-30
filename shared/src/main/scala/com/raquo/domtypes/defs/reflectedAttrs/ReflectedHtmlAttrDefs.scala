@@ -956,24 +956,6 @@ object ReflectedHtmlAttrDefs {
     ),
 
     ReflectedHtmlAttrDef(
-      scalaName = "slot",
-      domAttrName = "slot",
-      domPropName = "slot",
-      scalaValueType = "String",
-      domPropValueType = "String",
-      attrCodec = "StringAsIs",
-      propCodec = "StringAsIs",
-      commentLines = List(
-        "The slot global attribute assigns a slot in a shadow DOM shadow tree to an element.",
-        "",
-        "MDN – https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot",
-      ),
-      docUrls = List(
-        "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/slot",
-      ),
-    ),
-
-    ReflectedHtmlAttrDef(
       scalaName = "spellCheck",
       domAttrName = "spellcheck",
       domPropName = "spellcheck",
