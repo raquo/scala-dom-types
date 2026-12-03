@@ -740,7 +740,7 @@ object StyleTraitDefs {
           scalaName = "grabbing",
           domName = "grabbing",
           commentLines = List(
-            "Indicates that something can be grabbed (dragged to be moved).",
+            "Indicates that something is being grabbed (dragged to be moved).",
           ),
           docUrls = Nil,
         ),
@@ -1550,7 +1550,7 @@ object StyleTraitDefs {
               commentLines = List(
               "Displays a border that makes the box appear embedded. It is the opposite",
               "of outset. When applied to a table cell with border-collapse set to",
-              "collapsed, this value behaves like groove.",
+              "collapse, this value behaves like groove.",
             ),
             docUrls = Nil,
           ),
@@ -1561,7 +1561,7 @@ object StyleTraitDefs {
               commentLines = List(
               "Displays a border that makes the box appear in 3D, embossed. It is the",
               "opposite of inset. When applied to a table cell with border-collapse set",
-              "to collapsed, this value behaves like ridge.",
+              "to collapse, this value behaves like ridge.",
             ),
             docUrls = Nil,
           ),
@@ -1669,7 +1669,7 @@ object StyleTraitDefs {
           scalaName = "decimal",
           domName = "decimal",
           commentLines = List(
-            "Decimal numbers begining with 1",
+            "Decimal numbers beginning with 1",
           ),
           docUrls = Nil,
         ),
@@ -2820,8 +2820,6 @@ object StyleTraitDefs {
             "To prevent overflow, normally unbreakable words may be broken at",
             "arbitrary points if there are no otherwise acceptable break points",
             "in the line.",
-            "",
-            "Note: IE does not support this value",
           ),
           docUrls = Nil,
         ),

@@ -76,7 +76,7 @@ object TextTagDefs {
       scalaJsElementTypeAlias = "dom.html.Element",
       javascriptElementType = "HTMLElement",
       commentLines = List(
-        "Strikethrough element, used for that is no longer accurate or relevant.",
+        "Strikethrough element, used for content that is no longer accurate or relevant.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/s",
@@ -262,7 +262,7 @@ object TextTagDefs {
       scalaJsElementTypeAlias = "dom.html.Mod",
       javascriptElementType = "HTMLModElement",
       commentLines = List(
-        "Defines a remolazy val from the document.",
+        "Defines a removal from the document.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del",

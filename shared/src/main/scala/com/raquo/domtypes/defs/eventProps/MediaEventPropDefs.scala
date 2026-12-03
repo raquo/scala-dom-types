@@ -95,7 +95,7 @@ object MediaEventPropDefs {
       scalaJsEventType = "dom.Event",
       javascriptEventType = "Event",
       commentLines = List(
-        "Script to be run when the media has reach the end (a useful event for messages like \"thanks for listening\")",
+        "Script to be run when the media has reached the end (a useful event for messages like \"thanks for listening\")",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ended_event",
@@ -277,7 +277,7 @@ object MediaEventPropDefs {
       scalaJsEventType = "dom.Event",
       javascriptEventType = "Event",
       commentLines = List(
-        "Script to be run each time the volume is changed which (includes setting the volume to \"mute\")",
+        "Script to be run each time the volume is changed (which includes setting the volume to \"mute\")",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event",

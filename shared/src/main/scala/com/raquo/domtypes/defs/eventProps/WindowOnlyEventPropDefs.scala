@@ -53,7 +53,7 @@ object WindowOnlyEventPropDefs {
       scalaJsEventType = "dom.HashChangeEvent",
       javascriptEventType = "HashChangeEvent",
       commentLines = List(
-        "Script to be run when there has been changes to the anchor part of the a URL",
+        "Script to be run when there has been changes to the anchor part of the URL",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event",

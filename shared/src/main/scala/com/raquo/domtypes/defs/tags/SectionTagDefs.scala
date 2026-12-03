@@ -15,7 +15,7 @@ object SectionTagDefs {
       javascriptElementType = "HTMLBodyElement",
       commentLines = List(
         "Represents the content of an HTML document. There is only one body",
-        "  element in a document.",
+        "element in a document.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body",

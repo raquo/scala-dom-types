@@ -7,6 +7,7 @@ As an end user, the only breaking chages you care about in this log are renaming
 #### TBD
 
 * **Fix: Convert `slot` from `HtmlProp` to `GlobalAttr`**
+* Doc: Misc comment fixes in type listings
 
 #### v19.0.2 – Sep 2026
 

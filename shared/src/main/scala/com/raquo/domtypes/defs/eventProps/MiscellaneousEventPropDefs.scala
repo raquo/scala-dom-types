@@ -73,6 +73,8 @@ object MiscellaneousEventPropDefs {
       javascriptEventType = "Event",
       commentLines = List(
         "Fires when a `<menu>` element is shown as a context menu",
+        "",
+        "Note: This event is obsolete and not supported by browsers.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/show_event",

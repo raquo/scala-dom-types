@@ -211,8 +211,6 @@ trait StyleProps {
     * their initial or inherited values, or to the values specified in another
     * stylesheet origin.
     *
-    * Note: IE does not support this property
-    *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/all all @ MDN]]
     */
   lazy val all: StyleProp[String] = stringStyle("all")
@@ -327,7 +325,7 @@ trait StyleProps {
     * is applied at the start of the keyframe and at the end of the keyframe.
     *
     * An animation timing function defined within a keyframe block applies to that
-    * keyframe; otherwise. If no timing function is specified for the keyframe,
+    * keyframe. If no timing function is specified for the keyframe,
     * the timing function specified for the overall animation is used.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function animation-timing-function @ MDN]]
@@ -871,12 +869,12 @@ trait StyleProps {
 
   /**
     * The column-width CSS property suggests an optimal column width. This is not
-    * a absolute value but a mere hint. Browser will adjust the width of the
+    * an absolute value but a mere hint. Browser will adjust the width of the
     * column around that suggested value, allowing to achieve scalable designs
-    * that fit different screen size. Especially in presence of the column-count
-    * CSS property which has precedence, to set an exact column width, all Length
-    * values must be specified. In horizontal text these are width, column-width,
-    * column-gap, and column-rule-width
+    * that fit different screen sizes. The column-count CSS property has precedence
+    * over column-width. To set an exact column width, all length values must be
+    * specified. In horizontal text these are width, column-width, column-gap,
+    * and column-rule-width.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/column-width column-width @ MDN]]
     */
@@ -1181,8 +1179,6 @@ trait StyleProps {
     * unavailable and its replacement has a significantly different aspect ratio
     * (the ratio of the size of lowercase letters to the size of the font).
     *
-    * Note: As of Dec 2021, only Firefox supports this
-    *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust font-size-adjust @ MDN]]
     */
   lazy val fontSizeAdjust: StyleProp[Double | String] with s.None[Double | String] = noneStyle("font-size-adjust")
@@ -1443,8 +1439,6 @@ trait StyleProps {
     * This property sets how an element's content should blend with
     * the content of the element's parent and the element's background.
     *
-    * Note: not supported by Chrome on Android and Safari
-    *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode mix-blend-mode @ MDN]]
     */
   lazy val mixBlendMode: StyleProp[String] with s.MixBlendMode = mixBlendModeStyle("mix-blend-mode")
@@ -1519,8 +1513,6 @@ trait StyleProps {
     * The outline-color CSS property sets the color of the outline of an element.
     * An outline is a line that is drawn around elements, outside the border edge,
     * to make the element stand out.
-    *
-    * Note: "invert" is a special outline color you can use for high contrast.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/outline-color outline-color @ MDN]]
     */

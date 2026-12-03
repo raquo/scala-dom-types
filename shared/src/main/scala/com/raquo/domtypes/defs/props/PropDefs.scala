@@ -36,9 +36,9 @@ object PropDefs {
         "determines whether it is checked or not.",
         "This is different from `checked` _attribute_,",
         "which contains the _initial_ checked status of the element.",
-        "More info: https://stackoverflow.com/a/6004028/2601788 (`checked` behaves similar to `value`)",
+        "More info: [[https://stackoverflow.com/a/6004028/2601788 StackOverflow]] (`checked` behaves similar to `value`)",
         "",
-        "See also: defaultChecked prop / attribute" // #TODO[Docs] link to my docs?
+        "See also: `defaultChecked` prop / attribute" // #TODO[Docs] link to my docs?
       ),
       docUrls = List(
       ),
@@ -55,9 +55,9 @@ object PropDefs {
         "Indicates whether an `<option>` element is _currently_ selected.",
         "This is different from `selected` _attribute_,",
         "which contains the _initial_ selected status of the element.",
-        "More info: https://stackoverflow.com/a/6004028/2601788 (`selected` behaves similar to `value`)",
+        "More info: [[https://stackoverflow.com/a/6004028/2601788 StackOverflow]] (`selected` behaves similar to `value`)",
         "",
-        "See also: defaultSelected prop / attribute" // #TODO[Docs] link to my docs?
+        "See also: `defaultSelected` prop / attribute" // #TODO[Docs] link to my docs?
       ),
       docUrls = List(
       ),
@@ -73,9 +73,9 @@ object PropDefs {
       commentLines = List(
         "Current value of the element. This is different from `value` _attribute_,",
         "which contains the _initial_ value of the element.",
-        "More info: https://stackoverflow.com/a/6004028/2601788",
+        "More info: [[https://stackoverflow.com/a/6004028/2601788 StackOverflow]]",
         "",
-        "See also: defaultValue prop / attribute" // #TODO[Docs] link to my docs?
+        "See also: `defaultValue` prop / attribute" // #TODO[Docs] link to my docs?
       ),
       docUrls = List(
       ),

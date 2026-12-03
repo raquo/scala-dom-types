@@ -14,7 +14,7 @@ trait MathMlTags {
 
 
   /**
-    * The <annotation> MathML element is used to include annotations for a MathML expression.
+    * The `<annotation>` MathML element is used to include annotations for a MathML expression.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/annotation annotation @ MDN]]
     */
@@ -30,7 +30,7 @@ trait MathMlTags {
 
 
   /**
-    * The <merror> MathML element is used to display an error message in a mathematical expression.
+    * The `<merror>` MathML element is used to display an error message in a mathematical expression.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/merror merror @ MDN]]
     */
@@ -54,7 +54,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mmultiscripts> MathML element allows the specification of prescripts and postscripts to a base.
+    * The `<mmultiscripts>` MathML element allows the specification of prescripts and postscripts to a base.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mmultiscripts mmultiscripts @ MDN]]
     */
@@ -78,7 +78,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mover> MathML element is used to attach an accent or a limit over an expression. It uses the following syntax: <mover> base overscript </mover>
+    * The `<mover>` MathML element is used to attach an accent or a limit over an expression. It uses the following syntax: `<mover> base overscript </mover>`
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mover mover @ MDN]]
     */
@@ -86,7 +86,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mphantom> MathML element is used to hide its content, while still affecting the layout of the expression.
+    * The `<mphantom>` MathML element is used to hide its content, while still affecting the layout of the expression.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mphantom mphantom @ MDN]]
     */
@@ -94,7 +94,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mprescripts> MathML element is used to specify prescripts in a <mmultiscripts> element.
+    * The `<mprescripts>` MathML element is used to specify prescripts in a `<mmultiscripts>` element.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mprescripts mprescripts @ MDN]]
     */
@@ -110,7 +110,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mrow> MathML element is used to group sub-expressions, representing them horizontally.
+    * The `<mrow>` MathML element is used to group sub-expressions, representing them horizontally.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mrow mrow @ MDN]]
     */
@@ -126,7 +126,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mspace> MathML element is used to display a blank space, whose size is set by its attributes.
+    * The `<mspace>` MathML element is used to display a blank space, whose size is set by its attributes.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mspace mspace @ MDN]]
     */
@@ -142,7 +142,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mstyle> MathML element is used to change the style of its contents. It is similar to the <style> element in HTML.
+    * The `<mstyle>` MathML element is used to change the style of its contents. It is similar to the `<style>` element in HTML.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mstyle mstyle @ MDN]]
     */
@@ -174,7 +174,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mtable> MathML element allows you to create tables or matrices. Its children are <mtr> elements (representing rows), each of them having <mtd> elements as its children (representing cells). These elements are similar to <table>, <tr> and <td> elements of HTML.
+    * The `<mtable>` MathML element allows you to create tables or matrices. Its children are `<mtr>` elements (representing rows), each of them having `<mtd>` elements as its children (representing cells). These elements are similar to `<table>`, `<tr>` and `<td>` elements of HTML.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mtable mtable @ MDN]]
     */
@@ -182,7 +182,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mtd> MathML element represents a cell in a table or a matrix. It may only appear in an <mtr> element.
+    * The `<mtd>` MathML element represents a cell in a table or a matrix. It may only appear in an `<mtr>` element.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mtd mtd @ MDN]]
     */
@@ -198,7 +198,7 @@ trait MathMlTags {
 
 
   /**
-    * The <mtr> MathML element represents a row in a table or a matrix. It may only appear in a <mtable> element and its children are <mtd> elements representing cells. This element is similar to the <tr> element of HTML.
+    * The `<mtr>` MathML element represents a row in a table or a matrix. It may only appear in a `<mtable>` element and its children are `<mtd>` elements representing cells. This element is similar to the `<tr>` element of HTML.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mtr mtr @ MDN]]
     */
@@ -206,7 +206,7 @@ trait MathMlTags {
 
 
   /**
-    * The <munder> MathML element is used to attach an accent or a limit under an expression. It uses the following syntax: <munder> base underscript </munder>
+    * The `<munder>` MathML element is used to attach an accent or a limit under an expression. It uses the following syntax: `<munder> base underscript </munder>`
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/munder munder @ MDN]]
     */
@@ -214,7 +214,7 @@ trait MathMlTags {
 
 
   /**
-    * The <munder> MathML element is used to attach an accent or a limit under an expression. It uses the following syntax: <munder> base underscript </munder>
+    * The `<munderover>` MathML element is used to attach accents or limits both under and over an expression. It uses the following syntax: `<munderover> base underscript overscript </munderover>`
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/munderover munderover @ MDN]]
     */
@@ -222,7 +222,7 @@ trait MathMlTags {
 
 
   /**
-    * The <semantics> MathML element is used to annotate a MathML expression with additional information, such as its meaning or its presentation.
+    * The `<semantics>` MathML element is used to annotate a MathML expression with additional information, such as its meaning or its presentation.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics semantics @ MDN]]
     */

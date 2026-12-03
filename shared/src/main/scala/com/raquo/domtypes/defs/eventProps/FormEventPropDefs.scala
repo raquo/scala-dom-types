@@ -44,8 +44,6 @@ object FormEventPropDefs {
         "The DOM beforeinput event fires when the value of an `<input>`, or `<textarea>`",
         "element is about to be modified. The event also applies to elements with",
         "contenteditable enabled, and to any element when designMode is turned on.",
-        "",
-        "Note: IE does not support this event.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event",
@@ -141,7 +139,7 @@ object FormEventPropDefs {
       scalaJsEventType = "dom.Event",
       javascriptEventType = "Event",
       commentLines = List(
-        "Fires when the user writes something in a search field (for `<input=\"search\">`)",
+        "Fires when the user writes something in a search field (for `<input type=\"search\">`)",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/search_event",

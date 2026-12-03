@@ -293,8 +293,8 @@ object SvgTagDefs {
       scalaName = "feComponentTransfer",
       domName = "feComponentTransfer",
       isVoid = false,
-      scalaJsElementTypeAlias = "dom.svg.ComponentTransferFunction",
-      javascriptElementType = "SVGComponentTransferFunctionElement",
+      scalaJsElementTypeAlias = "dom.svg.FEComponentTransfer",
+      javascriptElementType = "SVGFEComponentTransferElement",
       commentLines = List(
         "The color of each pixel is modified by changing each channel (R, G, B, and",
         "A) to the result of what the children feFuncR, feFuncB, feFuncG,",
@@ -302,7 +302,7 @@ object SvgTagDefs {
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feComponentTransfer",
-        "https://developer.mozilla.org/en-US/docs/Web/API/SVGComponentTransferFunctionElement",
+        "https://developer.mozilla.org/en-US/docs/Web/API/SVGFEComponentTransferElement",
       ),
     ),
 
@@ -382,18 +382,18 @@ object SvgTagDefs {
 
     TagDef(
       tagType = SvgTagType,
-      scalaName = "feDistantLighting",
-      domName = "feDistantLighting",
+      scalaName = "feDistantLight",
+      domName = "feDistantLight",
       isVoid = false,
       scalaJsElementTypeAlias = "dom.svg.FEDistantLight",
       javascriptElementType = "SVGFEDistantLightElement",
       commentLines = List(
-        "This filter primitive define a distant light source that can be used",
+        "This filter primitive defines a distant light source that can be used",
         "within a lighting filter primitive: feDiffuseLighting or",
         "feSpecularLighting.",
       ),
       docUrls = List(
-        "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDistantLighting",
+        "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDistantLight",
         "https://developer.mozilla.org/en-US/docs/Web/API/SVGFEDistantLightElement",
       ),
     ),
@@ -595,7 +595,11 @@ object SvgTagDefs {
       isVoid = false,
       scalaJsElementTypeAlias = "dom.svg.FEPointLight",
       javascriptElementType = "SVGFEPointLightElement",
-      commentLines = Nil,
+      commentLines = List(
+        "This filter primitive defines a light source which allows creating a point light",
+        "effect. It can be used within a lighting filter primitive: feDiffuseLighting or",
+        "feSpecularLighting.",
+      ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/fePointLight",
         "https://developer.mozilla.org/en-US/docs/Web/API/SVGFEPointLightElement",
@@ -626,14 +630,18 @@ object SvgTagDefs {
 
     TagDef(
       tagType = SvgTagType,
-      scalaName = "feSpotlight",
-      domName = "feSpotlight",
+      scalaName = "feSpotLight",
+      domName = "feSpotLight",
       isVoid = false,
       scalaJsElementTypeAlias = "dom.svg.FESpotLight",
       javascriptElementType = "SVGFESpotLightElement",
-      commentLines = Nil,
+      commentLines = List(
+        "This filter primitive defines a light source which allows creating a spotlight",
+        "effect. It can be used within a lighting filter primitive: feDiffuseLighting or",
+        "feSpecularLighting.",
+      ),
       docUrls = List(
-        "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpotlight",
+        "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpotLight",
         "https://developer.mozilla.org/en-US/docs/Web/API/SVGFESpotLightElement",
       ),
     ),
@@ -879,7 +887,7 @@ object SvgTagDefs {
       scalaJsElementTypeAlias = "dom.svg.Image",
       javascriptElementType = "SVGImageElement",
       commentLines = List(
-        "The SVG Image Element (image) allows a raster image into be included in",
+        "The SVG Image Element (image) allows a raster image to be included in",
         "an SVG document.",
       ),
       docUrls = List(
@@ -1146,7 +1154,7 @@ object SvgTagDefs {
       javascriptElementType = "SVGStopElement",
       commentLines = List(
         "The ramp of colors to use on a gradient is defined by the stop elements",
-        "that are child elements to either the lineargradient element or the",
+        "that are child elements to either the linearGradient element or the",
         "radialGradient element.",
       ),
       docUrls = List(
@@ -1261,8 +1269,8 @@ object SvgTagDefs {
       scalaName = "titleTag",
       domName = "title",
       isVoid = false,
-      scalaJsElementTypeAlias = "dom.svg.TextPath",
-      javascriptElementType = "SVGTextPathElement",
+      scalaJsElementTypeAlias = "dom.svg.Title",
+      javascriptElementType = "SVGTitleElement",
       commentLines = List(
         "Each container element or graphics element in an SVG drawing can supply a",
         "title description string where the description is text-only. When the",
@@ -1274,7 +1282,7 @@ object SvgTagDefs {
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title",
-        "https://developer.mozilla.org/en-US/docs/Web/API/SVGTextPathElement",
+        "https://developer.mozilla.org/en-US/docs/Web/API/SVGTitleElement",
       ),
     ),
 

@@ -50,11 +50,11 @@ object ReflectedHtmlAttrDefs {
       propCodec = "StringAsIs",
       commentLines = List(
         "The URI of a program that processes the information submitted via the form.",
-        "This value can be overridden by a [[formAction]] attribute on a button or",
+        "This value can be overridden by a `formaction` attribute on a button or",
         "input element.",
         "",
         "",
-        "Only applies to [[FormTags.form]]",
+        "Only applies to `<form>` elements.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/action",
@@ -104,8 +104,7 @@ object ReflectedHtmlAttrDefs {
       attrCodec = "StringAsIs",
       propCodec = "StringAsIs",
       commentLines = List(
-        "This is a nonstandard attribute used by Chrome and iOS Safari Mobile, which",
-        "controls whether and how the text value should be automatically capitalized",
+        "Controls whether and how the text value should be automatically capitalized",
         "as it is entered/edited by the user.",
         "",
         "Possible values: \"none\" | \"sentences\" | \"words\" | \"characters\"",
@@ -183,10 +182,8 @@ object ReflectedHtmlAttrDefs {
       propCodec = "IntAsIs",
       commentLines = List(
         "This attribute contains a non-negative integer value that indicates for",
-        "how many columns the cell extends. Its default value is 1; if its value",
-        "is set to 0, it extends until the end of the `<colgroup>`, even if implicitly",
-        "defined, that the cell belongs to. Values higher than 1000 will be considered",
-        "as incorrect and will be set to the default value (1).",
+        "how many columns the cell extends. Its default value is 1. Values higher",
+        "than 1000 will be considered as incorrect and will be set to the default value (1).",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/td#attr-colspan",
@@ -223,7 +220,7 @@ object ReflectedHtmlAttrDefs {
         "this Boolean attribute indicates that the control is selected **by default**;",
         "otherwise it is ignored.",
         "",
-        "See [[Props.checked]]",
+        "See also: `checked` prop",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox#attr-checked",
@@ -242,7 +239,7 @@ object ReflectedHtmlAttrDefs {
         "Indicates whether this `<option>` is initially selected",
         "in an option list of a `<select>` element.",
         "",
-        "See [[Props.selected]]",
+        "See also: `selected` prop",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option#attr-selected",
@@ -261,7 +258,7 @@ object ReflectedHtmlAttrDefs {
         "The initial value of the control. This attribute is optional except when",
         "the value of the type attribute is radio or checkbox.",
         "",
-        "See also [[Props.value]]",
+        "See also: `value` prop",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#value",
@@ -362,7 +359,7 @@ object ReflectedHtmlAttrDefs {
         "The `enctype` attribute provides the encoding type of the form when it is",
         "submitted (for forms with a method of \"POST\").",
         "",
-        "Only applies to [[FormTags.form]]",
+        "Only applies to `<form>` elements.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form#attr-enctype",
@@ -378,7 +375,9 @@ object ReflectedHtmlAttrDefs {
       attrCodec = "StringAsIs",
       propCodec = "StringAsIs",
       commentLines = List(
-        "Describes an element which belongs to this one. Used on labels and output elements.",
+        "The id of the form control that this element is associated with. Used on `<label>`",
+        "(the labeled control) and `<output>` (a space-separated list of ids of the elements",
+        "that contributed input values to the calculation).",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/for",
@@ -438,7 +437,7 @@ object ReflectedHtmlAttrDefs {
       commentLines = List(
         "The `formnovalidate` Boolean attribute specifies that the input of the form",
         "should not be validated upon submit and overrides the default `novalidate`",
-        "attribute of the `form`. This should only be used with `input` elements of",
+        "attribute of the `form`. This should only be used with `input` elements",
         "of `type` \"submit\".",
       ),
       docUrls = List(
@@ -457,7 +456,7 @@ object ReflectedHtmlAttrDefs {
       commentLines = List(
         "The `formtarget` provides a name or keyword that indicates where to display",
         "the response that is received after submitting the form and overrides the",
-        "`target` attribute of them `form` element. This should only be used with",
+        "`target` attribute of the `form` element. This should only be used with",
         "the `input` elements of `type` \"submit\" or \"image\"",
         "",
         "Enumerated: \"_blank\" | \"_parent\" | \"_top\" | \"_self\" (default)",
@@ -573,7 +572,7 @@ object ReflectedHtmlAttrDefs {
         "This attribute participates in defining the language of the element, the",
         "language that non-editable elements are written in or the language that",
         "editable elements should be written in. The tag contains one single entry",
-        "value in the format defines in the Tags for Identifying Languages (BCP47)",
+        "value in the format defined in the Tags for Identifying Languages (BCP47)",
         "IETF document. If the tag content is the empty string the language is set",
         "to unknown; if the tag content is not valid, regarding to BCP47, it is set",
         "to invalid.",
@@ -904,7 +903,7 @@ object ReflectedHtmlAttrDefs {
       commentLines = List(
         "This attribute contains a non-negative integer value that indicates for how many",
         "rows the cell extends. Its default value is 1; if its value is set to 0, it extends",
-        "until the end of the table section (`<thead>`, `<tbody>`, `<tfoot>`, even if implicitly",
+        "until the end of the table section (`<thead>`, `<tbody>`, `<tfoot>`), even if implicitly",
         "defined, that the cell belongs to. Values higher than 65534 are clipped down to 65534.",
       ),
       docUrls = List(
@@ -925,6 +924,8 @@ object ReflectedHtmlAttrDefs {
         "",
         "If this attribute is present, then the style applies only to its parent element.",
         "If absent, the style applies to the whole document.",
+        "",
+        "Note: This attribute is obsolete and not supported by browsers.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/HTMLStyleElement/scoped",
@@ -962,8 +963,6 @@ object ReflectedHtmlAttrDefs {
       propCodec = "BooleanAsIs",
       commentLines = List(
         "Defines whether the element may be checked for spelling errors.",
-        "",
-        "MDN – https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck",
@@ -979,26 +978,19 @@ object ReflectedHtmlAttrDefs {
       attrCodec = "StringAsIs",
       propCodec = "StringAsIs",
       commentLines = List(
-        "A name or keyword indicating where to display the response that is received",
-        "after submitting the form. In HTML 4, this is the name of, or a keyword",
-        "for, a frame. In HTML5, it is a name of, or keyword for, a browsing context",
-        "(for example, tab, window, or inline frame). The following keywords have",
-        "special meanings:",
+        "A name or keyword indicating where to display the linked URL (on `<a>` and `<area>`),",
+        "or the response received after submitting the form (on `<form>`). The value is the",
+        "name of, or keyword for, a browsing context (for example, tab, window, or iframe).",
+        "The following keywords have special meanings:",
         "",
-        " - _self: Load the response into the same HTML 4 frame (or HTML5 browsing",
-        "   context) as the current one. This value is the default if the attribute",
+        " - _self: The current browsing context. This value is the default if the attribute",
         "   is not specified.",
-        " - _blank: Load the response into a new unnamed HTML 4 window or HTML5",
-        "   browsing context.",
-        " - _parent: Load the response into the HTML 4 frameset parent of the current",
-        "   frame or HTML5 parent browsing context of the current one. If there is no",
-        "   parent, this option behaves the same way as _self.",
-        " - _top: HTML 4: Load the response into the full, original window, canceling",
-        "   all other frames. HTML5: Load the response into the top-level browsing",
-        "   context (that is, the browsing context that is an ancestor of the current",
-        "   one, and has no parent). If there is no parent, this option behaves the",
-        "   same way as _self.",
-        " - iframename: The response is displayed in a named iframe.",
+        " - _blank: A new, unnamed browsing context, usually a new tab.",
+        " - _parent: The parent browsing context of the current one. If there is no parent,",
+        "   this option behaves the same way as _self.",
+        " - _top: The top-level browsing context (that is, the browsing context that is an",
+        "   ancestor of the current one, and has no parent). If there is no parent, this option",
+        "   behaves the same way as _self.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#attr-target",
@@ -1015,7 +1007,7 @@ object ReflectedHtmlAttrDefs {
       propCodec = "StringAsIs",
       commentLines = List(
         "This attribute contains a text representing advisory information related to",
-        "the element it belongs too. Such information can typically, but not",
+        "the element it belongs to. Such information can typically, but not",
         "necessarily, be presented to the user as a tooltip.",
       ),
       docUrls = List(

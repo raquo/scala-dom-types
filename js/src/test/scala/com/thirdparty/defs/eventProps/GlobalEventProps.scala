@@ -374,8 +374,6 @@ trait GlobalEventProps {
     * element is about to be modified. The event also applies to elements with
     * contenteditable enabled, and to any element when designMode is turned on.
     *
-    * Note: IE does not support this event.
-    *
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/Element/beforeinput_event beforeinput_event @ MDN]]
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/InputEvent InputEvent @ MDN]]
     */
@@ -435,7 +433,7 @@ trait GlobalEventProps {
 
 
   /**
-    * Fires when the user writes something in a search field (for `<input="search">`)
+    * Fires when the user writes something in a search field (for `<input type="search">`)
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/search_event search_event @ MDN]]
     */
@@ -558,7 +556,7 @@ trait GlobalEventProps {
 
 
   /**
-    * Script to be run when the media has reach the end (a useful event for messages like "thanks for listening")
+    * Script to be run when the media has reached the end (a useful event for messages like "thanks for listening")
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/ended_event ended_event @ MDN]]
     */
@@ -670,7 +668,7 @@ trait GlobalEventProps {
 
 
   /**
-    * Script to be run each time the volume is changed which (includes setting the volume to "mute")
+    * Script to be run each time the volume is changed (which includes setting the volume to "mute")
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/volumechange_event volumechange_event @ MDN]]
     */
@@ -689,7 +687,7 @@ trait GlobalEventProps {
 
 
   /**
-    * The animationend event is event fires when a CSS animation reaches the end of its active period.
+    * The animationend event fires when a CSS animation reaches the end of its active period.
     *
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event animationend_event @ MDN]]
     *  - [[https://developer.mozilla.org/en-US/docs/Web/API/AnimationEvent AnimationEvent @ MDN]]
@@ -718,11 +716,11 @@ trait GlobalEventProps {
 
 
   /**
-    * The `transitionend` event is sent to when a CSS transition completes.
+    * The `transitionend` event is sent when a CSS transition completes.
     *
     * Note: If the transition is removed from its target node before the transition completes execution, the
     * `transitionend` event won't be generated. One way this can happen is by changing the value of the
-    * `transition-property` attribute which applies to the target. Another is if the `display` attribute is set to
+    * `transition-property` CSS property which applies to the target. Another is if the `display` CSS property is set to
     * `none`.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event transitionend_event @ MDN]]
@@ -774,6 +772,8 @@ trait GlobalEventProps {
 
   /**
     * Fires when a `<menu>` element is shown as a context menu
+    *
+    * Note: This event is obsolete and not supported by browsers.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/API/Element/show_event show_event @ MDN]]
     */

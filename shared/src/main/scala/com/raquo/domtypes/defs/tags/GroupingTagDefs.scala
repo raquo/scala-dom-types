@@ -112,7 +112,7 @@ object GroupingTagDefs {
       scalaJsElementTypeAlias = "dom.html.LI",
       javascriptElementType = "HTMLLIElement",
       commentLines = List(
-        "Defines an item of an list.",
+        "Defines an item of a list.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li",

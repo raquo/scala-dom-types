@@ -12,7 +12,7 @@ object AnimationEventPropDefs {
       scalaJsEventType = "dom.AnimationEvent",
       javascriptEventType = "AnimationEvent",
       commentLines = List(
-        "The animationend event is event fires when a CSS animation reaches the end of its active period.",
+        "The animationend event fires when a CSS animation reaches the end of its active period.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event",
@@ -56,11 +56,11 @@ object AnimationEventPropDefs {
       scalaJsEventType = "dom.Event",
       javascriptEventType = "Event",
       commentLines = List(
-        "The `transitionend` event is sent to when a CSS transition completes.",
+        "The `transitionend` event is sent when a CSS transition completes.",
         "",
         "Note: If the transition is removed from its target node before the transition completes execution, the",
         "`transitionend` event won't be generated. One way this can happen is by changing the value of the",
-        "`transition-property` attribute which applies to the target. Another is if the `display` attribute is set to",
+        "`transition-property` CSS property which applies to the target. Another is if the `display` CSS property is set to",
         "`none`.",
       ),
       docUrls = List(

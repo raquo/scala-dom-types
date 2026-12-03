@@ -189,6 +189,8 @@ object AriaAttrDefs {
         "effect functions available are dependent on the object being dragged.",
         "",
         "Enumerated: \"copy\" | \"move\" | \"link\" | \"execute\" | \"popup\" | \"none\" (default)",
+        "",
+        "Note: This attribute is deprecated in ARIA 1.1.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-dropeffect",
@@ -240,6 +242,8 @@ object AriaAttrDefs {
       reflectedProp = None,
       commentLines = List(
         "Indicates an element's \"grabbed\" state in a drag-and-drop operation.",
+        "",
+        "Note: This attribute is deprecated in ARIA 1.1.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-grabbed",

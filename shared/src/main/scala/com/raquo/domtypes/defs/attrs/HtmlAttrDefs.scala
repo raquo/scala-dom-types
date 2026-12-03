@@ -53,6 +53,8 @@ object HtmlAttrDefs {
       commentLines = List(
         "Specifies a context menu for an element by its element id.",
         "The context menu appears when a user right-clicks on the element",
+        "",
+        "Note: This attribute is obsolete and not supported by browsers.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contextmenu",
@@ -70,6 +72,8 @@ object HtmlAttrDefs {
       commentLines = List(
         "Specifies whether the dragged data is copied, moved, or linked, when dropped",
         "Acceptable values: `copy` | `move` | `link`",
+        "",
+        "Note: This attribute was removed from the HTML spec and is not supported by browsers.",
       ),
       docUrls = Nil,
     ),
@@ -167,7 +171,7 @@ object HtmlAttrDefs {
       reflectedProp = None,
       commentLines = List(
         "Identifies a list of pre-defined options to suggest to the user. The value must be",
-        "the id of a [[FormTags.dataList]] element in",
+        "the id of a `<datalist>` element in",
         "the same document. The browser displays only options that are valid values for this",
         "input element. This attribute is ignored when the type attribute's value is hidden,",
         "checkbox, radio, file, or a button type.",
@@ -283,6 +287,8 @@ object HtmlAttrDefs {
       reflectedProp = None,
       commentLines = List(
         "IE-specific property to prevent user selection",
+        "",
+        "Note: This attribute is non-standard and obsolete. Use the CSS user-select property instead.",
       ),
       docUrls = Nil,
     ),
