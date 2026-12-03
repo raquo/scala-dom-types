@@ -188,6 +188,9 @@ trait StyleProps {
   protected def textUnderlinePositionStyle(key: String): StyleProp[String] with s.TextUnderlinePosition =
     new StyleProp[String](key) with s.TextUnderlinePosition
 
+  protected def userSelectStyle(key: String): StyleProp[String] with s.UserSelect =
+    new StyleProp[String](key) with s.UserSelect
+
   protected def verticalAlignStyle(key: String): StyleProp[String] with s.VerticalAlign =
     new StyleProp[String](key) with s.VerticalAlign
 
@@ -1990,6 +1993,19 @@ trait StyleProps {
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/unicode-bidi unicode-bidi @ MDN]]
     */
   lazy val unicodeBidi: StyleProp[String] = stringStyle("unicode-bidi")
+
+
+  /**
+    * The user-select CSS property controls whether the user can select text.
+    * This doesn't have any effect on content loaded as part of a browser's user
+    * interface (its chrome), except in textboxes.
+    *
+    * Note: As of 2026-12, Safari does not support this property natively;
+    *       it needs -webkit- vendor prefix.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/user-select user-select @ MDN]]
+    */
+  lazy val userSelect: StyleProp[String] with s.UserSelect = userSelectStyle("user-select")
 
 
   /**

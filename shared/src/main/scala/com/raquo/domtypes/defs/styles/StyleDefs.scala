@@ -126,6 +126,8 @@ object StyleDefs {
 
     val textUnderlinePositionStyle = "textUnderlinePositionStyle"
 
+    val userSelectStyle = "userSelectStyle"
+
     val verticalAlignStyle = "verticalAlignStyle"
 
     val visibilityStyle = "visibilityStyle"
@@ -233,6 +235,8 @@ object StyleDefs {
     val TextTransform = "TextTransform"
 
     val TextUnderlinePosition = "TextUnderlinePosition"
+
+    val UserSelect = "UserSelect"
 
     val VerticalAlign = "VerticalAlign"
 

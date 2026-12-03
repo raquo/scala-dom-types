@@ -2914,6 +2914,26 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "userSelect",
+      domName = "user-select",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.UserSelect),
+      valueUnits = Nil,
+      implName = implNames.userSelectStyle,
+      commentLines = List(
+        "The user-select CSS property controls whether the user can select text.",
+        "This doesn't have any effect on content loaded as part of a browser's user",
+        "interface (its chrome), except in textboxes.",
+        "",
+        "Note: As of 2026-12, Safari does not support this property natively;",
+        "      it needs -webkit- vendor prefix."
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/user-select",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "verticalAlign",
       domName = "vertical-align",
       valueType = valueTypes.String,

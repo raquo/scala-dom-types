@@ -2601,6 +2601,64 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.UserSelect,
+      extendsTraits = List(valueTraits.None_, valueTraits.Auto_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+
+        StyleKeywordDef(
+          scalaName = "none",
+          domName = "none",
+          isOverride = true,
+          commentLines = List(
+            "The text of the element and its sub-elements is not selectable. Note that",
+            "the Selection object can still contain these elements.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "auto",
+          domName = "auto",
+          isOverride = true,
+          commentLines = List(
+            "The used value of auto is determined as follows:",
+            "- On the ::before and ::after pseudo elements, the used value is none",
+            "- Otherwise, if the used value of user-select on the parent of this",
+            "  element is all, the used value is all",
+            "- Otherwise, if the used value of user-select on the parent of this",
+            "  element is none, the used value is none",
+            "- Otherwise, the used value is text",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "text",
+          domName = "text",
+          commentLines = List(
+            "The text can be selected by the user.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "all",
+          domName = "all",
+          commentLines = List(
+            "The content of the element shall be selected atomically: If a selection",
+            "would contain part of the element, then the selection must contain the",
+            "entire element including all its descendants. If a double-click or",
+            "context-click occurred in sub-elements, the highest ancestor with this",
+            "value will be selected.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.VerticalAlign,
       extendsTraits = Nil,
       extendsUnits = List(valueUnits.Length),
