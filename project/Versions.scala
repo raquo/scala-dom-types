@@ -4,7 +4,7 @@ object Versions {
 
   val Scala_2_13 = "2.13.18"
 
-  val Scala_3 = "3.9.0"
+  val Scala_3 = "3.8.4"
 
   // -- Dependencies --
 
@@ -14,5 +14,5 @@ object Versions {
 
   val ScalaTest = "3.2.20"
 
-  val Ew = "0.3.1"
+  val Ew = "0.3.2"
 }
