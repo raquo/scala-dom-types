@@ -84,6 +84,8 @@ object StyleDefs {
 
     val clearStyle = "clearStyle"
 
+    val columnSpanStyle = "columnSpanStyle"
+
     val colorUrlNoneStyle = "colorUrlNoneStyle"
 
     val colorImageNoneStyle = "colorImageNoneStyle"
@@ -203,6 +205,8 @@ object StyleDefs {
     val BoxSizing = "BoxSizing"
 
     val Clear = "Clear"
+
+    val ColumnSpan_ = "ColumnSpan[_]"
 
     val Cursor = "Cursor"
 

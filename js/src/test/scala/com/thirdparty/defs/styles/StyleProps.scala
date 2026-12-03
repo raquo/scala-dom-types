@@ -122,6 +122,9 @@ trait StyleProps {
   protected def colorUrlNoneStyle(key: String): StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] =
     new StyleProp[String](key) with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP]
 
+  protected def columnSpanStyle(key: String): StyleProp[Int | String] with s.ColumnSpan[Int | String] =
+    new StyleProp[Int | String](key) with s.ColumnSpan[Int | String]
+
   protected def cursorStyle(key: String): StyleProp[String] with s.Cursor =
     new StyleProp[String](key) with s.Cursor
 
@@ -876,7 +879,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/column-span column-span @ MDN]]
     */
-  lazy val columnSpan: StyleProp[Int | String] = intStyle("column-span")
+  lazy val columnSpan: StyleProp[Int | String] with s.ColumnSpan[Int | String] = columnSpanStyle("column-span")
 
 
   /**

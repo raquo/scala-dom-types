@@ -206,6 +206,12 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
     assert(html.border.none.value == "none")
     assert(html.backgroundPosition.center.value == "center")
 
+    // Keywords on a non-String prop
+    val p4: StyleProp[Int | String] = html.columnSpan
+    val s4: StyleSetter[Int | String, String] = html.columnSpan.all
+    assert(html.columnSpan.none.value == "none")
+    val s5: StyleSetter[Int | String, Int | String] = html.columnSpan := 2
+
     html.background.url: DerivedStyleProp[String]
     (html.background.url := "https://laminar.dev").value == """url("https://laminar.dev")"""
 

@@ -485,6 +485,25 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.ColumnSpan_,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "all",
+          domName = "all",
+          commentLines = List(
+            "The element spans across all columns. Content in the normal flow that",
+            "appears before the element is automatically balanced across all columns",
+            "before the element appears.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.Cursor,
       extendsTraits = List(valueTraits.Auto_, valueTraits.None_),
       extendsUnits = Nil,

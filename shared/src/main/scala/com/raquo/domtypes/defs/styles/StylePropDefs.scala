@@ -1100,9 +1100,9 @@ object StylePropDefs {
       scalaName = "columnSpan",
       domName = "column-span",
       valueType = valueTypes.Int,
-      valueTraits = Nil,
+      valueTraits = List(valueTraits.ColumnSpan_),
       valueUnits = Nil,
-      implName = implNames.intStyle,
+      implName = implNames.columnSpanStyle,
       commentLines = List(
         "The column-span CSS property makes it possible for an element to span across",
         "all columns when its value is set to `all`. An element that spans more than",
