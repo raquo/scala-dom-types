@@ -11,6 +11,12 @@ import com.thirdparty.setters.StyleSetter
 trait UserSelect extends None[String] with Auto[String] { this: StyleProp[String] =>
 
   /**
+    * The text of the element and its sub-elements is not selectable. Note that
+    * the Selection object can still contain these elements.
+    */
+  override lazy val none: StyleSetter[String, String] = this := "none"
+
+  /**
     * The used value of auto is determined as follows:
     * - On the ::before and ::after pseudo elements, the used value is none
     * - Otherwise, if the used value of user-select on the parent of this
@@ -20,12 +26,6 @@ trait UserSelect extends None[String] with Auto[String] { this: StyleProp[String
     * - Otherwise, the used value is text
     */
   override lazy val auto: StyleSetter[String, String] = this := "auto"
-
-  /**
-    * The text of the element and its sub-elements is not selectable. Note that
-    * the Selection object can still contain these elements.
-    */
-  override lazy val none: StyleSetter[String, String] = this := "none"
 
   /** The text can be selected by the user. */
   lazy val text: StyleSetter[String, String] = this := "text"

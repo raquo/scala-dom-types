@@ -31,6 +31,10 @@ object StyleDefs {
 
     val flexPositionStyle = "flexPositionStyle"
 
+    val imageStyle = "imageStyle"
+
+    val imageNoneStyle = "imageNoneStyle"
+
     val lengthStyle = "lengthStyle"
 
     val lengthAutoStyle = "lengthAutoStyle"
@@ -57,8 +61,6 @@ object StyleDefs {
 
     val urlNoneStyle = "urlNoneStyle"
 
-    val urlStyle = "urlStyle"
-
 
     // -- Unique types --
 
@@ -77,6 +79,8 @@ object StyleDefs {
     val clearStyle = "clearStyle"
 
     val colorUrlNoneStyle = "colorUrlNoneStyle"
+
+    val colorImageNoneStyle = "colorImageNoneStyle"
 
     val cursorStyle = "cursorStyle"
 
@@ -257,6 +261,8 @@ object StyleDefs {
     val Length = "Length"
 
     val Url = "Url"
+
+    val Gradient = "Gradient"
 
     val Calc = "Calc"
   }

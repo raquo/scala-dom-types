@@ -7,6 +7,9 @@ As an end user, the only breaking chages you care about in this log are renaming
 #### TBD
 
 * **Fix: Convert `slot` from `HtmlProp` to `GlobalAttr`**
+* **New: `Gradient` style unit trait**. The `urlStyle` impl is replaced by `imageStyle`
+* New: `mask-image`, `mask-position`, `mask-repeat` and `mask-size` CSS props
+* New: `list-style` shorthand gets .url and .none helpers (same as `list-style-type`)
 * New: `user-select` CSS prop
 * Doc: Misc comment fixes in type listings
 

@@ -267,8 +267,8 @@ object StylePropDefs {
       domName = "background",
       valueType = valueTypes.String,
       valueTraits = List(valueTraits.Color, valueTraits.None_),
-      valueUnits = List(valueUnits.Color, valueUnits.Url),
-      implName = implNames.colorUrlNoneStyle,
+      valueUnits = List(valueUnits.Color, valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.colorImageNoneStyle,
       commentLines = List(
         "The background CSS property is a shorthand for setting the individual",
         "background values in a single place in the style sheet. background can be",
@@ -339,8 +339,8 @@ object StylePropDefs {
       domName = "background-image",
       valueType = valueTypes.String,
       valueTraits = Nil,
-      valueUnits = List(valueUnits.Url),
-      implName = implNames.urlStyle,
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageStyle,
       commentLines = List(
         "The background-image CSS property sets one or more background images on an",
         "element. The background images are drawn on stacking context layers on top",
@@ -613,8 +613,8 @@ object StylePropDefs {
       domName = "border-image",
       valueType = valueTypes.String,
       valueTraits = Nil,
-      valueUnits = List(valueUnits.Url),
-      implName = implNames.urlStyle,
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageStyle,
       commentLines = List(
         "The border-image CSS property draws an image around a given element.",
         "It replaces the element's regular border.",
@@ -1796,9 +1796,9 @@ object StylePropDefs {
       scalaName = "listStyle",
       domName = "list-style",
       valueType = valueTypes.String,
-      valueTraits = Nil,
-      valueUnits = Nil,
-      implName = implNames.stringStyle,
+      valueTraits = List(valueTraits.None_),
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageNoneStyle,
       commentLines = List(
         "The list-style CSS property is a shorthand property for setting",
         "list-style-type, list-style-image and list-style-position.",
@@ -1813,8 +1813,8 @@ object StylePropDefs {
       domName = "list-style-image",
       valueType = valueTypes.String,
       valueTraits = List(valueTraits.None_),
-      valueUnits = List(valueUnits.Url),
-      implName = implNames.urlNoneStyle,
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageNoneStyle,
       commentLines = List(
         "The list-style-image CSS property sets the image that will be used as the",
         "list item marker.",
@@ -1944,14 +1944,81 @@ object StylePropDefs {
       domName = "mask",
       valueType = valueTypes.String,
       valueTraits = List(valueTraits.None_),
-      valueUnits = List(valueUnits.Url),
-      implName = implNames.urlNoneStyle,
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageNoneStyle,
       commentLines = List(
         "If the value is a URI value, the element pointed to by the URI is used as",
         "an SVG mask.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/mask",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "maskImage",
+      domName = "mask-image",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.None_),
+      valueUnits = List(valueUnits.Url, valueUnits.Gradient),
+      implName = implNames.imageNoneStyle,
+      commentLines = List(
+        "The mask-image CSS property sets the image that is used as mask layer for an",
+        "element. By default this means the alpha channel of the mask image will be",
+        "multiplied with the alpha channel of the element.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "maskPosition",
+      domName = "mask-position",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = Nil,
+      implName = implNames.stringStyle,
+      commentLines = List(
+        "The mask-position CSS property sets the initial position, relative to the",
+        "mask position layer set by mask-origin, for each defined mask image.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-position",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "maskRepeat",
+      domName = "mask-repeat",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = Nil,
+      implName = implNames.stringStyle,
+      commentLines = List(
+        "The mask-repeat CSS property sets how mask images are repeated. A mask image",
+        "can be repeated along the horizontal axis, the vertical axis, both axes, or",
+        "not repeated at all.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-repeat",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "maskSize",
+      domName = "mask-size",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.BackgroundSize),
+      valueUnits = Nil,
+      implName = implNames.backgroundSizeStyle,
+      commentLines = List(
+        "The mask-size CSS property specifies the sizes of the mask images. The size",
+        "of the image can be fully or partially constrained in order to preserve its",
+        "intrinsic ratio.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/mask-size",
       ),
     ),
 

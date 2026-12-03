@@ -41,14 +41,20 @@ trait StyleProps {
   protected def autoStyle[V](key: String): StyleProp[V] with s.Auto[V] =
     new StyleProp[V](key) with s.Auto[V]
 
+  protected def backgroundSizeStyle(key: String): StyleProp[String] with s.BackgroundSize =
+    new StyleProp[String](key) with s.BackgroundSize
+
   protected def colorStyle(key: String): StyleProp[String] with s.Color with u.Color[SSS] =
     new StyleProp[String](key) with s.Color with u.Color[SSS]
 
-  protected def colorUrlNoneStyle(key: String): StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] =
-    new StyleProp[String](key) with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP]
-
   protected def flexPositionStyle(key: String): StyleProp[String] with s.FlexPosition =
     new StyleProp[String](key) with s.FlexPosition
+
+  protected def imageNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] =
+    new StyleProp[String](key) with s.None[String] with u.Url[DSP] with u.Gradient[DSP]
+
+  protected def imageStyle(key: String): StyleProp[String] with u.Url[DSP] with u.Gradient[DSP] =
+    new StyleProp[String](key) with u.Url[DSP] with u.Gradient[DSP]
 
   protected def lengthAutoStyle(key: String): StyleProp[String] with s.Auto[String] with u.Length[DSP] =
     new StyleProp[String](key) with s.Auto[String] with u.Length[DSP]
@@ -86,12 +92,6 @@ trait StyleProps {
   protected def timeStyle(key: String): StyleProp[String] with u.Time[DSP] =
     new StyleProp[String](key) with u.Time[DSP]
 
-  protected def urlNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Url[DSP] =
-    new StyleProp[String](key) with s.None[String] with u.Url[DSP]
-
-  protected def urlStyle(key: String): StyleProp[String] with u.Url[DSP] =
-    new StyleProp[String](key) with u.Url[DSP]
-
 
   // -- Unique types --
 
@@ -104,9 +104,6 @@ trait StyleProps {
   protected def backgroundAttachmentStyle(key: String): StyleProp[String] with s.BackgroundAttachment =
     new StyleProp[String](key) with s.BackgroundAttachment
 
-  protected def backgroundSizeStyle(key: String): StyleProp[String] with s.BackgroundSize =
-    new StyleProp[String](key) with s.BackgroundSize
-
   protected def borderCollapseStyle(key: String): StyleProp[String] with s.BorderCollapse =
     new StyleProp[String](key) with s.BorderCollapse
 
@@ -115,6 +112,12 @@ trait StyleProps {
 
   protected def clearStyle(key: String): StyleProp[String] with s.Clear =
     new StyleProp[String](key) with s.Clear
+
+  protected def colorImageNoneStyle(key: String): StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] with u.Gradient[DSP] =
+    new StyleProp[String](key) with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] with u.Gradient[DSP]
+
+  protected def colorUrlNoneStyle(key: String): StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] =
+    new StyleProp[String](key) with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP]
 
   protected def cursorStyle(key: String): StyleProp[String] with s.Cursor =
     new StyleProp[String](key) with s.Cursor
@@ -187,6 +190,9 @@ trait StyleProps {
 
   protected def textUnderlinePositionStyle(key: String): StyleProp[String] with s.TextUnderlinePosition =
     new StyleProp[String](key) with s.TextUnderlinePosition
+
+  protected def urlNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Url[DSP] =
+    new StyleProp[String](key) with s.None[String] with u.Url[DSP]
 
   protected def userSelectStyle(key: String): StyleProp[String] with s.UserSelect =
     new StyleProp[String](key) with s.UserSelect
@@ -378,7 +384,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/background background @ MDN]]
     */
-  lazy val background: StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] = colorUrlNoneStyle("background")
+  lazy val background: StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] with u.Gradient[DSP] = colorImageNoneStyle("background")
 
 
   /**
@@ -422,7 +428,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/background-image background-image @ MDN]]
     */
-  lazy val backgroundImage: StyleProp[String] with u.Url[DSP] = urlStyle("background-image")
+  lazy val backgroundImage: StyleProp[String] with u.Url[DSP] with u.Gradient[DSP] = imageStyle("background-image")
 
 
   /**
@@ -581,7 +587,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-image border-image @ MDN]]
     */
-  lazy val borderImage: StyleProp[String] with u.Url[DSP] = urlStyle("border-image")
+  lazy val borderImage: StyleProp[String] with u.Url[DSP] with u.Gradient[DSP] = imageStyle("border-image")
 
 
   /**
@@ -1303,7 +1309,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/list-style list-style @ MDN]]
     */
-  lazy val listStyle: StyleProp[String] = stringStyle("list-style")
+  lazy val listStyle: StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] = imageNoneStyle("list-style")
 
 
   /**
@@ -1312,7 +1318,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/list-style-image list-style-image @ MDN]]
     */
-  lazy val listStyleImage: StyleProp[String] with s.None[String] with u.Url[DSP] = urlNoneStyle("list-style-image")
+  lazy val listStyleImage: StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] = imageNoneStyle("list-style-image")
 
 
   /**
@@ -1387,7 +1393,46 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask mask @ MDN]]
     */
-  lazy val mask: StyleProp[String] with s.None[String] with u.Url[DSP] = urlNoneStyle("mask")
+  lazy val mask: StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] = imageNoneStyle("mask")
+
+
+  /**
+    * The mask-image CSS property sets the image that is used as mask layer for an
+    * element. By default this means the alpha channel of the mask image will be
+    * multiplied with the alpha channel of the element.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image mask-image @ MDN]]
+    */
+  lazy val maskImage: StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] = imageNoneStyle("mask-image")
+
+
+  /**
+    * The mask-position CSS property sets the initial position, relative to the
+    * mask position layer set by mask-origin, for each defined mask image.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask-position mask-position @ MDN]]
+    */
+  lazy val maskPosition: StyleProp[String] = stringStyle("mask-position")
+
+
+  /**
+    * The mask-repeat CSS property sets how mask images are repeated. A mask image
+    * can be repeated along the horizontal axis, the vertical axis, both axes, or
+    * not repeated at all.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask-repeat mask-repeat @ MDN]]
+    */
+  lazy val maskRepeat: StyleProp[String] = stringStyle("mask-repeat")
+
+
+  /**
+    * The mask-size CSS property specifies the sizes of the mask images. The size
+    * of the image can be fully or partially constrained in order to preserve its
+    * intrinsic ratio.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask-size mask-size @ MDN]]
+    */
+  lazy val maskSize: StyleProp[String] with s.BackgroundSize = backgroundSizeStyle("mask-size")
 
 
   /**

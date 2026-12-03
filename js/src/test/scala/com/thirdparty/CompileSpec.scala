@@ -5,7 +5,7 @@ import com.thirdparty.defs.complex.{ComplexHtmlKeys, ComplexSvgKeys}
 import com.thirdparty.defs.eventProps.{DocumentEventProps, GlobalEventProps, WindowEventProps}
 import com.thirdparty.defs.props.Props
 import com.thirdparty.defs.styles.StyleProps
-import com.thirdparty.defs.styles.units.{Calc, Color, Length, Time, Url}
+import com.thirdparty.defs.styles.units.{Calc, Color, Gradient, Length, Time, Url}
 import com.thirdparty.defs.tags.{HtmlTags, MathMlTags, SvgTags}
 import com.thirdparty.keys.{DerivedStyleBuilder, DerivedStyleProp, StyleBuilder, StyleProp}
 import com.thirdparty.setters.StyleSetter
@@ -29,6 +29,9 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
   // - Aside from the asserts below, this also implicitly tests that
   //   GeneratorSpec produced valid source code, and that the key
   //   names don't have conflicts in them.
+  // - This is primarily a compilation check, not a comprehensive test
+  //   suite. Only add asserts that exercise something novel, e.g. a new
+  //   kind of key or a new unit trait, not every new key or keyword.
 
   def namespaceUrl(namespace: String): String = {
     namespace match {
@@ -85,6 +88,7 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
   with StyleBuilder[String]
   with Color[String]
   with Url[StyleEncoder]
+  with Gradient[StyleEncoder]
   with Length[StyleEncoder]
   with Time[StyleEncoder]
   with Calc[StyleEncoder] {
@@ -194,6 +198,11 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
 
     assert(style.percent(55) == "55%")
     assert(style.calc("12px + 20em") == "calc(12px + 20em)")
+
+    // Single-parameter derived CSS props (functions)
+
+    assert((html.backgroundImage.linearGradient := "red, blue").value == "linear-gradient(red, blue)")
+    assert(style.linearGradient("red, blue") == "linear-gradient(red, blue)")
 
     // Multi-parameter derived CSS props (units)
 
