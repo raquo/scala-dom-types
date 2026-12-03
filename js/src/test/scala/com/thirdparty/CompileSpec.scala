@@ -211,6 +211,18 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
     val s4: StyleSetter[Int | String, String] = html.columnSpan.all
     assert(html.columnSpan.none.value == "none")
     val s5: StyleSetter[Int | String, Int | String] = html.columnSpan := 2
+    val s6: StyleSetter[Double | String, String] = html.animationIterationCount.infinite
+
+    // Line styles: `hidden` is valid for borders, `auto` only for outlines
+    assert(html.borderStyle.hidden.value == "hidden")
+    assert(html.borderStyle.none.value == "none")
+    assert(html.outlineStyle.auto.value == "auto")
+    assert(html.outlineStyle.solid.value == "solid")
+
+    assert(html.position.sticky.value == "sticky")
+    assert(html.color.transparent.value == "transparent")
+    assert(html.isolation.isolate.value == "isolate")
+    assert(html.alignSelf.auto.value == "auto")
 
     html.background.url: DerivedStyleProp[String]
     (html.background.url := "https://laminar.dev").value == """url("https://laminar.dev")"""

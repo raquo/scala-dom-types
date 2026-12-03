@@ -41,7 +41,7 @@ object StyleDefs {
 
     val lengthNoneStyle = "lengthNoneStyle"
 
-    val lineStyle = "lineStyle"
+    val borderLineStyle = "borderLineStyle"
 
     val lineWidthStyle = "lineWidthStyle"
 
@@ -69,6 +69,8 @@ object StyleDefs {
     // -- Unique types --
 
     val alignContentStyle = "alignContentStyle"
+
+    val animationIterationCountStyle = "animationIterationCountStyle"
 
     val backfaceVisibilityStyle = "backfaceVisibilityStyle"
 
@@ -100,6 +102,8 @@ object StyleDefs {
 
     val flexDirectionStyle = "flexDirectionStyle"
 
+    val flexPositionAutoStyle = "flexPositionAutoStyle"
+
     val flexWrapStyle = "flexWrapStyle"
 
     val floatStyle = "floatStyle"
@@ -112,9 +116,13 @@ object StyleDefs {
 
     val fontWeightStyle = "fontWeightStyle"
 
+    val isolationStyle = "isolationStyle"
+
     val justifyContentStyle = "justifyContentStyle"
 
     val lengthNormalStyle = "lengthNormalStyle"
+
+    val lineAutoStyle = "lineAutoStyle"
 
     val listStylePositionStyle = "listStylePositionStyle"
 
@@ -163,6 +171,8 @@ object StyleDefs {
 
     val Auto_ = "Auto[_]"
 
+    val BorderLine = "BorderLine"
+
     val Color = "Color"
 
     val FlexPosition = "FlexPosition"
@@ -191,6 +201,8 @@ object StyleDefs {
     // -- Unique traits --
 
     val AlignContent = "AlignContent"
+
+    val AnimationIterationCount_ = "AnimationIterationCount[_]"
 
     val BackfaceVisibility = "BackfaceVisibility"
 
@@ -227,6 +239,8 @@ object StyleDefs {
     val FontStyle = "FontStyle"
 
     val FontWeight = "FontWeight"
+
+    val Isolation = "Isolation"
 
     val JustifyContent = "JustifyContent"
 

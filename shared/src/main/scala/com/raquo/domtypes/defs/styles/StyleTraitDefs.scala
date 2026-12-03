@@ -97,6 +97,23 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.AnimationIterationCount_,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "infinite",
+          domName = "infinite",
+          commentLines = List(
+            "The animation repeats forever.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.Auto_,
       extendsTraits = Nil,
       extendsUnits = Nil,
@@ -290,6 +307,24 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.BorderLine,
+      extendsTraits = List(valueTraits.Line),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "hidden",
+          domName = "hidden",
+          commentLines = List(
+            "Like `none`, displays no border, but in tables with collapsed borders,",
+            "`hidden` takes precedence over any other conflicting border.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.BoxSizing,
       extendsTraits = Nil,
       extendsUnits = Nil,
@@ -357,6 +392,15 @@ object StyleTraitDefs {
           commentLines = List(
             "The `currentcolor` keyword represents the value of an element's color property.",
             "This lets you use the color value on properties that do not receive it by default."
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "transparent",
+          domName = "transparent",
+          commentLines = List(
+            "Fully transparent color, i.e. `rgb(0 0 0 / 0)`.",
           ),
           docUrls = Nil,
         ),
@@ -434,6 +478,13 @@ object StyleTraitDefs {
         StyleKeywordDef(
           scalaName = "olive",
           domName = "olive",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "orange",
+          domName = "orange",
           commentLines = Nil,
           docUrls = Nil,
         ),
@@ -1516,6 +1567,24 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.Isolation,
+      extendsTraits = List(valueTraits.Auto_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "isolate",
+          domName = "isolate",
+          commentLines = List(
+            "Creates a new stacking context, isolating the element from blending",
+            "with what is behind it.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.JustifyContent,
       extendsTraits = List(valueTraits.AlignContent),
       extendsUnits = Nil,
@@ -1539,7 +1608,7 @@ object StyleTraitDefs {
 
     StyleTraitDef(
       scalaName = valueTraits.Line,
-      extendsTraits = Nil,
+      extendsTraits = List(valueTraits.None_),
       extendsUnits = Nil,
       keywordDefGroups = List(
         "" -> List(
@@ -2116,6 +2185,16 @@ object StyleTraitDefs {
           docUrls = Nil,
         ),
 
+        StyleKeywordDef(
+          scalaName = "clip",
+          domName = "clip",
+          commentLines = List(
+            "Like `hidden`, the content is clipped to the padding box, but scrolling is",
+            "forbidden even programmatically, and no new formatting context is created.",
+          ),
+          docUrls = Nil,
+        ),
+
       ),
     ),
 
@@ -2400,6 +2479,17 @@ object StyleTraitDefs {
             "Do not leave space for the element. Instead, position it at a specified",
             "position relative to the screen's viewport and doesn't move when scrolled.",
             "When printing, position it at that fixed position on every page.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "sticky",
+          domName = "sticky",
+          commentLines = List(
+            "Positioned according to the normal flow, then offset relative to its nearest",
+            "scrolling ancestor once it crosses the threshold set by top / right / bottom /",
+            "left, staying stuck there while its containing block is in view.",
           ),
           docUrls = Nil,
         ),
@@ -2911,6 +3001,16 @@ object StyleTraitDefs {
           commentLines = List(
             "Sequences of whitespace are collapsed. Lines are broken at newline",
             "characters, at br, and as necessary to fill line boxes.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "breakSpaces",
+          domName = "break-spaces",
+          commentLines = List(
+            "Like `pre-wrap`, but preserved whitespace always takes up space, including",
+            "at the end of lines, and lines can break after any preserved whitespace.",
           ),
           docUrls = Nil,
         ),

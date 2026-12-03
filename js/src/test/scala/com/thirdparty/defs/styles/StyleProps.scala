@@ -47,11 +47,11 @@ trait StyleProps {
   protected def backgroundSizeStyle(key: String): StyleProp[String] with s.BackgroundSize =
     new StyleProp[String](key) with s.BackgroundSize
 
+  protected def borderLineStyle(key: String): StyleProp[String] with s.BorderLine =
+    new StyleProp[String](key) with s.BorderLine
+
   protected def colorStyle(key: String): StyleProp[String] with s.Color with u.Color[SSS] =
     new StyleProp[String](key) with s.Color with u.Color[SSS]
-
-  protected def flexPositionStyle(key: String): StyleProp[String] with s.FlexPosition =
-    new StyleProp[String](key) with s.FlexPosition
 
   protected def imageNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] =
     new StyleProp[String](key) with s.None[String] with u.Url[DSP] with u.Gradient[DSP]
@@ -64,9 +64,6 @@ trait StyleProps {
 
   protected def lengthStyle(key: String): StyleProp[String] with u.Length[DSP] =
     new StyleProp[String](key) with u.Length[DSP]
-
-  protected def lineStyle(key: String): StyleProp[String] with s.Line =
-    new StyleProp[String](key) with s.Line
 
   protected def lineWidthStyle(key: String): StyleProp[String] with s.LineWidth =
     new StyleProp[String](key) with s.LineWidth
@@ -100,6 +97,9 @@ trait StyleProps {
 
   protected def alignContentStyle(key: String): StyleProp[String] with s.AlignContent =
     new StyleProp[String](key) with s.AlignContent
+
+  protected def animationIterationCountStyle(key: String): StyleProp[Double | String] with s.AnimationIterationCount[Double | String] =
+    new StyleProp[Double | String](key) with s.AnimationIterationCount[Double | String]
 
   protected def backfaceVisibilityStyle(key: String): StyleProp[String] with s.BackfaceVisibility =
     new StyleProp[String](key) with s.BackfaceVisibility
@@ -140,6 +140,12 @@ trait StyleProps {
   protected def flexDirectionStyle(key: String): StyleProp[String] with s.FlexDirection =
     new StyleProp[String](key) with s.FlexDirection
 
+  protected def flexPositionAutoStyle(key: String): StyleProp[String] with s.FlexPosition with s.Auto[String] =
+    new StyleProp[String](key) with s.FlexPosition with s.Auto[String]
+
+  protected def flexPositionStyle(key: String): StyleProp[String] with s.FlexPosition =
+    new StyleProp[String](key) with s.FlexPosition
+
   protected def flexWrapStyle(key: String): StyleProp[String] with s.FlexWrap =
     new StyleProp[String](key) with s.FlexWrap
 
@@ -158,11 +164,17 @@ trait StyleProps {
   protected def fontWeightStyle(key: String): StyleProp[String] with s.FontWeight =
     new StyleProp[String](key) with s.FontWeight
 
+  protected def isolationStyle(key: String): StyleProp[String] with s.Isolation =
+    new StyleProp[String](key) with s.Isolation
+
   protected def justifyContentStyle(key: String): StyleProp[String] with s.JustifyContent =
     new StyleProp[String](key) with s.JustifyContent
 
   protected def lengthNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Length[DSP] =
     new StyleProp[String](key) with s.None[String] with u.Length[DSP]
+
+  protected def lineAutoStyle(key: String): StyleProp[String] with s.Line with s.Auto[String] =
+    new StyleProp[String](key) with s.Line with s.Auto[String]
 
   protected def listStylePositionStyle(key: String): StyleProp[String] with s.ListStylePosition =
     new StyleProp[String](key) with s.ListStylePosition
@@ -302,7 +314,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-iteration-count animation-iteration-count @ MDN]]
     */
-  lazy val animationIterationCount: StyleProp[Double | String] = doubleStyle("animation-iteration-count")
+  lazy val animationIterationCount: StyleProp[Double | String] with s.AnimationIterationCount[Double | String] = animationIterationCountStyle("animation-iteration-count")
 
 
   /**
@@ -378,7 +390,7 @@ trait StyleProps {
     *  - [[https://developer.mozilla.org/en-US/docs/Web/CSS/align-self align-self @ MDN]]
     *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/ Guide to Flexbox @ CSS-Tricks]]
     */
-  lazy val alignSelf: StyleProp[String] with s.FlexPosition = flexPositionStyle("align-self")
+  lazy val alignSelf: StyleProp[String] with s.FlexPosition with s.Auto[String] = flexPositionAutoStyle("align-self")
 
 
   /**
@@ -602,7 +614,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-style border-style @ MDN]]
     */
-  lazy val borderStyle: StyleProp[String] with s.Line = lineStyle("border-style")
+  lazy val borderStyle: StyleProp[String] with s.BorderLine = borderLineStyle("border-style")
 
 
   /**
@@ -610,7 +622,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-top-style border-top-style @ MDN]]
     */
-  lazy val borderTopStyle: StyleProp[String] with s.Line = lineStyle("border-top-style")
+  lazy val borderTopStyle: StyleProp[String] with s.BorderLine = borderLineStyle("border-top-style")
 
 
   /**
@@ -618,7 +630,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-right-style border-right-style @ MDN]]
     */
-  lazy val borderRightStyle: StyleProp[String] with s.Line = lineStyle("border-right-style")
+  lazy val borderRightStyle: StyleProp[String] with s.BorderLine = borderLineStyle("border-right-style")
 
 
   /**
@@ -626,7 +638,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-bottom-style border-bottom-style @ MDN]]
     */
-  lazy val borderBottomStyle: StyleProp[String] with s.Line = lineStyle("border-bottom-style")
+  lazy val borderBottomStyle: StyleProp[String] with s.BorderLine = borderLineStyle("border-bottom-style")
 
 
   /**
@@ -634,7 +646,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/border-left-style border-left-style @ MDN]]
     */
-  lazy val borderLeftStyle: StyleProp[String] with s.Line = lineStyle("border-left-style")
+  lazy val borderLeftStyle: StyleProp[String] with s.BorderLine = borderLineStyle("border-left-style")
 
 
   /**
@@ -931,7 +943,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/column-rule-style column-rule-style @ MDN]]
     */
-  lazy val columnRuleStyle: StyleProp[String] with s.Line = lineStyle("column-rule-style")
+  lazy val columnRuleStyle: StyleProp[String] with s.BorderLine = borderLineStyle("column-rule-style")
 
 
   /**
@@ -1256,7 +1268,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/isolation isolation @ MDN]]
     */
-  lazy val isolation: StyleProp[String] with s.Auto[String] = autoStyle("isolation")
+  lazy val isolation: StyleProp[String] with s.Isolation = isolationStyle("isolation")
 
 
   /**
@@ -1550,7 +1562,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style outline-style @ MDN]]
     */
-  lazy val outlineStyle: StyleProp[String] with s.Line = lineStyle("outline-style")
+  lazy val outlineStyle: StyleProp[String] with s.Line with s.Auto[String] = lineAutoStyle("outline-style")
 
 
   /**
