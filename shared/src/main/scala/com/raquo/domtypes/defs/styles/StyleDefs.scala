@@ -39,11 +39,15 @@ object StyleDefs {
 
     val lengthAutoStyle = "lengthAutoStyle"
 
+    val lengthNoneStyle = "lengthNoneStyle"
+
     val lineStyle = "lineStyle"
 
-    val maxLengthStyle = "maxLengthStyle"
+    val lineWidthStyle = "lineWidthStyle"
 
-    val minLengthStyle = "minLengthStyle"
+    val minMaxLengthNoneStyle = "minMaxLengthNoneStyle"
+
+    val minMaxLengthAutoStyle = "minMaxLengthAutoStyle"
 
     val noneStyle_ = "noneStyle[_]"
 
@@ -69,6 +73,8 @@ object StyleDefs {
     val backfaceVisibilityStyle = "backfaceVisibilityStyle"
 
     val backgroundAttachmentStyle = "backgroundAttachmentStyle"
+
+    val backgroundPositionStyle = "backgroundPositionStyle"
 
     val backgroundSizeStyle = "backgroundSizeStyle"
 
@@ -163,7 +169,7 @@ object StyleDefs {
 
     val Line = "Line"
 
-    val LineWidth = "LineWidth" // #TODO Unused for now. It's kind of a useless trait.
+    val LineWidth = "LineWidth"
 
     val MinMaxLength = "MinMaxLength"
 
@@ -187,6 +193,8 @@ object StyleDefs {
     val BackfaceVisibility = "BackfaceVisibility"
 
     val BackgroundAttachment = "BackgroundAttachment"
+
+    val BackgroundPosition = "BackgroundPosition"
 
     val BackgroundSize = "BackgroundSize"
 

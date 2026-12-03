@@ -180,6 +180,59 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.BackgroundPosition,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "left",
+          domName = "left",
+          commentLines = List(
+            "Aligns to the left edge. Center vertically, unless another keyword is given.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "center",
+          domName = "center",
+          commentLines = List(
+            "Aligns to the center, horizontally and vertically, unless another keyword is given.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "right",
+          domName = "right",
+          commentLines = List(
+            "Aligns to the right edge. Center vertically, unless another keyword is given.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "top",
+          domName = "top",
+          commentLines = List(
+            "Aligns to the top edge. Center horizontally, unless another keyword is given.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "bottom",
+          domName = "bottom",
+          commentLines = List(
+            "Aligns to the bottom edge. Center horizontally, unless another keyword is given.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.BackgroundSize,
       extendsTraits = List(valueTraits.Auto_),
       extendsUnits = List(valueUnits.Length),

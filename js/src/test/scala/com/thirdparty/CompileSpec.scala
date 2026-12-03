@@ -193,6 +193,19 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
 
     html.maxHeight.calc := "12px + 20em" // Length inherits Calc
 
+    // Length units via keyword traits that extend Length (MinMaxLength, LineWidth)
+    assert((html.width.px := 12).value == "12px")
+    assert(html.width.fitContent.value == "fit-content")
+    assert((html.borderWidth.px := 2).value == "2px")
+    assert(html.borderWidth.thin.value == "thin")
+
+    // Keywords and units mixed from separate traits
+    assert((html.letterSpacing.em := 0.1).value == "0.1em")
+    assert(html.gap.normal.value == "normal")
+    assert((html.perspective.px := 100).value == "100px")
+    assert(html.border.none.value == "none")
+    assert(html.backgroundPosition.center.value == "center")
+
     html.background.url: DerivedStyleProp[String]
     (html.background.url := "https://laminar.dev").value == """url("https://laminar.dev")"""
 
