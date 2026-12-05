@@ -4,7 +4,7 @@
 
 As an end user, the only breaking chages you care about in this log are renamings or codec changes.
 
-#### master
+#### v20.0.0-M1 – Dec 2026
 
 * **Fix: Convert `slot` from `HtmlProp` to `GlobalAttr`**
 * **New: `Gradient` style unit trait**. The `urlStyle` impl is replaced by `imageStyle`
