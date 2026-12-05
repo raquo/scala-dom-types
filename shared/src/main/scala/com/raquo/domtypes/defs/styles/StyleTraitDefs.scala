@@ -2453,6 +2453,54 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.ObjectFit,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "fill",
+          domName = "fill",
+          commentLines = List(
+            "The content is stretched to fill the element's box, ignoring its",
+            "aspect ratio.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "contain",
+          domName = "contain",
+          commentLines = List(
+            "The content is scaled to fit inside the element's box,",
+            "preserving its aspect ratio (letterboxed if needed).",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "cover",
+          domName = "cover",
+          commentLines = List(
+            "The content is scaled to fill the element's box, preserving its",
+            "aspect ratio (clipped if needed).",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "scaleDown",
+          domName = "scale-down",
+          commentLines = List(
+            "The content is sized as if none or contain were specified,",
+            "whichever would result in a smaller concrete object size.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.Normal_,
       extendsTraits = Nil,
       extendsUnits = Nil,

@@ -212,6 +212,9 @@ trait StyleProps {
   protected def mixBlendModeStyle(key: String): StyleProp[String] with s.MixBlendMode =
     new StyleProp[String](key) with s.MixBlendMode
 
+  protected def objectFitStyle(key: String): StyleProp[String] with s.ObjectFit =
+    new StyleProp[String](key) with s.ObjectFit
+
   protected def overflowWrapStyle(key: String): StyleProp[String] with s.OverflowWrap =
     new StyleProp[String](key) with s.OverflowWrap
 
@@ -424,6 +427,18 @@ trait StyleProps {
     *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/ Guide to Flexbox @ CSS-Tricks]]
     */
   lazy val alignSelf: StyleProp[String] with s.FlexPosition with s.Auto[String] = flexPositionAutoStyle("align-self")
+
+
+  /**
+    * The aspect-ratio CSS property sets a preferred aspect ratio for the box,
+    * which will be used in the calculation of auto sizes and some other layout
+    * functions.
+    *
+    * Accepts a number like 1.5, or a string like "16 / 9" or "auto 16 / 9"
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio aspect-ratio @ MDN]]
+    */
+  lazy val aspectRatio: StyleProp[Double | String] with s.Auto[Double | String] = autoStyle("aspect-ratio")
 
 
   /**
@@ -1294,6 +1309,72 @@ trait StyleProps {
 
 
   /**
+    * The inset CSS property is a shorthand that corresponds to the top, right,
+    * bottom, and/or left properties. It has the same multi-value syntax as the
+    * margin shorthand.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset inset @ MDN]]
+    */
+  lazy val inset: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset")
+
+
+  /**
+    * The inset-block CSS property defines the logical block start and end offsets
+    * of an element, which map to physical offsets depending on the element's
+    * writing mode, directionality, and text orientation.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block inset-block @ MDN]]
+    */
+  lazy val insetBlock: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-block")
+
+
+  /**
+    * The inset-block-start CSS property defines the logical block start offset
+    * of an element. It corresponds to top in horizontal-tb writing mode.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block-start inset-block-start @ MDN]]
+    */
+  lazy val insetBlockStart: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-block-start")
+
+
+  /**
+    * The inset-block-end CSS property defines the logical block end offset
+    * of an element. It corresponds to bottom in horizontal-tb writing mode.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block-end inset-block-end @ MDN]]
+    */
+  lazy val insetBlockEnd: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-block-end")
+
+
+  /**
+    * The inset-inline CSS property defines the logical inline start and end
+    * offsets of an element, which map to physical offsets depending on the
+    * element's writing mode, directionality, and text orientation.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline inset-inline @ MDN]]
+    */
+  lazy val insetInline: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-inline")
+
+
+  /**
+    * The inset-inline-start CSS property defines the logical inline start offset
+    * of an element. It corresponds to left in horizontal-tb ltr writing mode.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-start inset-inline-start @ MDN]]
+    */
+  lazy val insetInlineStart: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-inline-start")
+
+
+  /**
+    * The inset-inline-end CSS property defines the logical inline end offset
+    * of an element. It corresponds to right in horizontal-tb ltr writing mode.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-end inset-inline-end @ MDN]]
+    */
+  lazy val insetInlineEnd: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("inset-inline-end")
+
+
+  /**
     * This property determines whether an element must create a new stacking context.
     * It is especially helpful when used in conjunction with mix-blend-mode and z-index.
     *
@@ -1541,6 +1622,24 @@ trait StyleProps {
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode mix-blend-mode @ MDN]]
     */
   lazy val mixBlendMode: StyleProp[String] with s.MixBlendMode = mixBlendModeStyle("mix-blend-mode")
+
+
+  /**
+    * The object-fit CSS property sets how the content of a replaced element,
+    * such as an <img> or <video>, should be resized to fit its container.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit object-fit @ MDN]]
+    */
+  lazy val objectFit: StyleProp[String] with s.ObjectFit = objectFitStyle("object-fit")
+
+
+  /**
+    * The object-position CSS property specifies the alignment of the selected
+    * replaced element's contents within the element's box.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/object-position object-position @ MDN]]
+    */
+  lazy val objectPosition: StyleProp[String] with s.BackgroundPosition = backgroundPositionStyle("object-position")
 
 
   /**

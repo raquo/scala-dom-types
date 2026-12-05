@@ -263,6 +263,25 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "aspectRatio",
+      domName = "aspect-ratio",
+      valueType = valueTypes.Double,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = Nil,
+      implName = implNames.autoStyle_,
+      commentLines = List(
+        "The aspect-ratio CSS property sets a preferred aspect ratio for the box,",
+        "which will be used in the calculation of auto sizes and some other layout",
+        "functions.",
+        "",
+        "Accepts a number like 1.5, or a string like \"16 / 9\" or \"auto 16 / 9\"",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "background",
       domName = "background",
       valueType = valueTypes.String,
@@ -1697,6 +1716,121 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "inset",
+      domName = "inset",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset CSS property is a shorthand that corresponds to the top, right,",
+        "bottom, and/or left properties. It has the same multi-value syntax as the",
+        "margin shorthand.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetBlock",
+      domName = "inset-block",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-block CSS property defines the logical block start and end offsets",
+        "of an element, which map to physical offsets depending on the element's",
+        "writing mode, directionality, and text orientation.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetBlockStart",
+      domName = "inset-block-start",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-block-start CSS property defines the logical block start offset",
+        "of an element. It corresponds to top in horizontal-tb writing mode.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block-start",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetBlockEnd",
+      domName = "inset-block-end",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-block-end CSS property defines the logical block end offset",
+        "of an element. It corresponds to bottom in horizontal-tb writing mode.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-block-end",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetInline",
+      domName = "inset-inline",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-inline CSS property defines the logical inline start and end",
+        "offsets of an element, which map to physical offsets depending on the",
+        "element's writing mode, directionality, and text orientation.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetInlineStart",
+      domName = "inset-inline-start",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-inline-start CSS property defines the logical inline start offset",
+        "of an element. It corresponds to left in horizontal-tb ltr writing mode.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-start",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "insetInlineEnd",
+      domName = "inset-inline-end",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The inset-inline-end CSS property defines the logical inline end offset",
+        "of an element. It corresponds to right in horizontal-tb ltr writing mode.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/inset-inline-end",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "isolation",
       domName = "isolation",
       valueType = valueTypes.String,
@@ -2111,6 +2245,38 @@ object StylePropDefs {
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "objectFit",
+      domName = "object-fit",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ObjectFit),
+      valueUnits = Nil,
+      implName = implNames.objectFitStyle,
+      commentLines = List(
+        "The object-fit CSS property sets how the content of a replaced element,",
+        "such as an <img> or <video>, should be resized to fit its container.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "objectPosition",
+      domName = "object-position",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.BackgroundPosition),
+      valueUnits = Nil,
+      implName = implNames.backgroundPositionStyle,
+      commentLines = List(
+        "The object-position CSS property specifies the alignment of the selected",
+        "replaced element's contents within the element's box.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/object-position",
       ),
     ),
 

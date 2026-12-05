@@ -146,6 +146,8 @@ object StyleDefs {
 
     val mixBlendModeStyle = "mixBlendModeStyle"
 
+    val objectFitStyle = "objectFitStyle"
+
     val overflowWrapStyle = "overflowWrapStyle"
 
     val pointerEventsStyle = "pointerEventsStyle"
@@ -285,6 +287,8 @@ object StyleDefs {
     val ListStyleType = "ListStyleType"
 
     val MixBlendMode = "MixBlendMode"
+
+    val ObjectFit = "ObjectFit"
 
     val OverflowWrap = "OverflowWrap"
 
