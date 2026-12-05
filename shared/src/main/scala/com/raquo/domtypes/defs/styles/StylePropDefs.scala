@@ -9,7 +9,6 @@ import com.raquo.domtypes.defs.styles.StyleDefs.{implNames, valueTraits, valueTy
 object StylePropDefs {
 
   val defs: List[StylePropDef] = List(
-
     StylePropDef(
       scalaName = "all",
       domName = "all",

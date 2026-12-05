@@ -22,8 +22,9 @@ object StyleDefs {
 
     val doubleStyle = "doubleStyle"
 
-
+    //
     // -- Shared types --
+    //
 
     val autoStyle_ = "autoStyle[_]"
 
@@ -65,8 +66,9 @@ object StyleDefs {
 
     val urlNoneStyle = "urlNoneStyle"
 
-
+    //
     // -- Unique types --
+    //
 
     val alignContentStyle = "alignContentStyle"
 
@@ -180,7 +182,6 @@ object StyleDefs {
 
     val wordBreakStyle = "wordBreakStyle"
 
-
   }
 
   object valueTraits {
@@ -221,8 +222,9 @@ object StyleDefs {
 
     val TextAlign = "TextAlign"
 
-
+    //
     // -- Unique traits --
+    //
 
     val AlignContent = "AlignContent"
 

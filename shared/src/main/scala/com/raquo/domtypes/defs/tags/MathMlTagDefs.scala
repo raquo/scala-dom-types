@@ -2,11 +2,9 @@ package com.raquo.domtypes.defs.attrs
 
 import com.raquo.domtypes.common.{MathMlTagType, TagDef}
 
-
 object MathMlTagDefs {
 
   val defs: List[TagDef] = List(
-
     TagDef(
       tagType = MathMlTagType,
       scalaName = "annotation",
@@ -127,7 +125,6 @@ object MathMlTagDefs {
       ),
     ),
 
-
     TagDef(
       tagType = MathMlTagType,
       scalaName = "mover",
@@ -142,7 +139,6 @@ object MathMlTagDefs {
         "https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mover",
       ),
     ),
-
 
     TagDef(
       tagType = MathMlTagType,
@@ -249,7 +245,6 @@ object MathMlTagDefs {
       ),
     ),
 
-
     TagDef(
       tagType = MathMlTagType,
       scalaName = "mstyle",
@@ -310,7 +305,6 @@ object MathMlTagDefs {
       ),
     ),
 
-
     TagDef(
       tagType = MathMlTagType,
       scalaName = "mtable",
@@ -370,7 +364,6 @@ object MathMlTagDefs {
         "https://developer.mozilla.org/en-US/docs/Web/MathML/Element/mtr",
       ),
     ),
-
 
     TagDef(
       tagType = MathMlTagType,

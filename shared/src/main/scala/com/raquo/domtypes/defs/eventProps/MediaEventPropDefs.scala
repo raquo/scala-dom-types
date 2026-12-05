@@ -8,9 +8,8 @@ import com.raquo.domtypes.common.EventPropDef
   * <embed>, <img>, <object>, and <video>.
   */
 object MediaEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onAbort",
       domName = "abort",
@@ -298,5 +297,5 @@ object MediaEventPropDefs {
     ),
 
   )
-  
+
 }

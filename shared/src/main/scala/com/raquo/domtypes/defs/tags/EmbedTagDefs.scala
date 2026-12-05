@@ -5,7 +5,6 @@ import com.raquo.domtypes.common.{HtmlTagType, TagDef}
 object EmbedTagDefs {
 
   val defs: List[TagDef] = List(
-
     TagDef(
       tagType = HtmlTagType,
       scalaName = "areaTag",

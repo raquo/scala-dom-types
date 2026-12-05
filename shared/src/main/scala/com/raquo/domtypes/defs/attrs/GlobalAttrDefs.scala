@@ -17,7 +17,6 @@ import com.raquo.domtypes.common.{AnyTagType, AttrDef}
 object GlobalAttrDefs {
 
   val defs: List[AttrDef] = List(
-
     AttrDef(
       tagType = AnyTagType,
       scalaName = "idAttr",

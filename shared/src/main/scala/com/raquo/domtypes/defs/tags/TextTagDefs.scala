@@ -3,9 +3,8 @@ package com.raquo.domtypes.defs.tags
 import com.raquo.domtypes.common.{HtmlTagType, TagDef}
 
 object TextTagDefs {
-  
+
   val defs: List[TagDef] = List(
-    
     TagDef(
       tagType = HtmlTagType,
       scalaName = "a",
@@ -271,5 +270,5 @@ object TextTagDefs {
     ),
 
   )
-  
+
 }

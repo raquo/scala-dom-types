@@ -5,7 +5,6 @@ import com.raquo.domtypes.common.EventPropDef
 /** Touch events: triggered by a finger or stylus on a touch surface */
 object TouchEventPropDefs {
   val defs: List[EventPropDef] = List(
-
     EventPropDef(
       scalaName = "onTouchStart",
       domName = "touchstart",

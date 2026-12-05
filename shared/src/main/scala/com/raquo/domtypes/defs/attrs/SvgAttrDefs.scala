@@ -5,7 +5,6 @@ import com.raquo.domtypes.common.{AttrDef, SvgTagType}
 object SvgAttrDefs {
 
   val defs: List[AttrDef] = List(
-
     AttrDef(
       tagType = SvgTagType,
       scalaName = "accentHeight",

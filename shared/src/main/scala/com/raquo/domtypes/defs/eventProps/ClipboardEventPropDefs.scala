@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Clipboard Events */
 object ClipboardEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onCopy",
       domName = "copy",
@@ -50,5 +49,5 @@ object ClipboardEventPropDefs {
     ),
 
   )
-  
+
 }

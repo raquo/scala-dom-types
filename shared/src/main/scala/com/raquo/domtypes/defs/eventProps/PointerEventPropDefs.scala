@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Pointer events work for both mouse actions and touch input */
 object PointerEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onPointerOver",
       domName = "pointerover",
@@ -156,5 +155,5 @@ object PointerEventPropDefs {
     ),
 
   )
-  
+
 }

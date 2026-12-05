@@ -3,9 +3,8 @@ package com.raquo.domtypes.defs.eventProps
 import com.raquo.domtypes.common.EventPropDef
 
 object ErrorEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onError",
       domName = "error",
@@ -21,5 +20,5 @@ object ErrorEventPropDefs {
     ),
 
   )
-  
+
 }

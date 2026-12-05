@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Miscellaneous Events */
 object MiscellaneousEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onLoad",
       domName = "load",
@@ -95,5 +94,5 @@ object MiscellaneousEventPropDefs {
     ),
 
   )
-  
+
 }

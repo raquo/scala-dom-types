@@ -3,9 +3,8 @@ package com.raquo.domtypes.defs.tags
 import com.raquo.domtypes.common.{SvgTagType, TagDef}
 
 object SvgTagDefs {
-  
+
   val defs: List[TagDef] = List(
-    
     TagDef(
       tagType = SvgTagType,
       scalaName = "a",
@@ -1377,5 +1376,5 @@ object SvgTagDefs {
     ),
 
   )
-  
+
 }

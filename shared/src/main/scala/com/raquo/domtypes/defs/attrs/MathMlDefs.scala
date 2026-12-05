@@ -5,7 +5,6 @@ import com.raquo.domtypes.common.{AttrDef, MathMlTagType}
 object MathMlDefs {
 
   val defs: List[AttrDef] = List(
-
     // Alphabetical order following MDN MathML Reference Attribute table
     // https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Attribute
 

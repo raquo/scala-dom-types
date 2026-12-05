@@ -6,7 +6,6 @@ import com.raquo.domtypes.common.EventPropDef
 object DocumentOnlyEventPropDefs {
 
   val defs: List[EventPropDef] = List(
-
     EventPropDef(
       scalaName = "onDomContentLoaded",
       domName = "DOMContentLoaded",

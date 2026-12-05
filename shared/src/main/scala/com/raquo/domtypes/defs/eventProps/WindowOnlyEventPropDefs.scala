@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Events that work only on dom.window */
 object WindowOnlyEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onAfterPrint",
       domName = "afterprint",
@@ -187,5 +186,5 @@ object WindowOnlyEventPropDefs {
     ),
 
   )
-  
+
 }

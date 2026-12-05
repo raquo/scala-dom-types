@@ -5,7 +5,6 @@ import com.raquo.domtypes.common.EventPropDef
 object AnimationEventPropDefs {
 
   val defs: List[EventPropDef] = List(
-
     EventPropDef(
       scalaName = "onAnimationEnd",
       domName = "animationend",

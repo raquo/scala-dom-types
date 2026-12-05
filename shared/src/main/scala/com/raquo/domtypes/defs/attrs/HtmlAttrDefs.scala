@@ -6,7 +6,6 @@ import com.raquo.domtypes.common.{AttrDef, HtmlTagType}
 object HtmlAttrDefs {
 
   val defs: List[AttrDef] = List(
-
     AttrDef(
       tagType = HtmlTagType,
       scalaName = "charset",

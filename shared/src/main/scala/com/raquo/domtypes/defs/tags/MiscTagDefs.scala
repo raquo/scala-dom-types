@@ -5,12 +5,10 @@ import com.raquo.domtypes.common.{HtmlTagType, TagDef}
 /**
   * Contains HTML tags which are used less frequently. These are generally
   * imported individually as needed.
-  *
   */
 object MiscTagDefs {
 
   val defs: List[TagDef] = List(
-
     TagDef(
       tagType = HtmlTagType,
       scalaName = "titleTag",

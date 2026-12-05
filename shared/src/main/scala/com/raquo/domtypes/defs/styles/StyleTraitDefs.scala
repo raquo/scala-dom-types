@@ -1,8 +1,7 @@
 package com.raquo.domtypes.defs.styles
 
 import com.raquo.domtypes.common.{StyleKeywordDef, StyleTraitDef}
-
-import StyleDefs.{valueTraits, valueUnits}
+import com.raquo.domtypes.defs.styles.StyleDefs.{valueTraits, valueUnits}
 
 /** Feature traits defining keywords and units corresponding to CSS style properties */
 object StyleTraitDefs {
@@ -14,7 +13,6 @@ object StyleTraitDefs {
   }
 
   val defs: List[StyleTraitDef] = List(
-
     StyleTraitDef(
       scalaName = valueTraits.GlobalKeywords_,
       extendsTraits = Nil,
@@ -696,7 +694,6 @@ object StyleTraitDefs {
           docUrls = Nil,
         ),
 
-
         StyleKeywordDef(
           scalaName = "red",
           domName = "red",
@@ -1107,11 +1104,10 @@ object StyleTraitDefs {
       keywordDefGroups =
         List(
           "Outside values" -> List(
-
             StyleKeywordDef(
               scalaName = "block",
               domName = "block",
-                  commentLines = List(
+              commentLines = List(
                 "The element generates a block element box",
               ),
               docUrls = Nil,
@@ -1120,7 +1116,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "inline",
               domName = "inline",
-                  commentLines = List(
+              commentLines = List(
                 "The element generates one or more inline element boxes",
               ),
               docUrls = Nil,
@@ -1128,11 +1124,10 @@ object StyleTraitDefs {
           ),
 
           "Inside values (except `table`, see below)" -> List(
-
             StyleKeywordDef(
               scalaName = "flow",
               domName = "flow",
-                  commentLines = List(
+              commentLines = List(
                 "The element lays out its contents using flow layout (block-and-inline layout).",
                 "",
                 "If its outer display type is inline or run-in, and it is participating in a",
@@ -1150,7 +1145,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "flowRoot",
               domName = "flow-root",
-                  commentLines = List(
+              commentLines = List(
                 "The element generates a block element box that establishes a new block",
                 "formatting context, defining where the formatting root lies",
               ),
@@ -1160,7 +1155,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "flex",
               domName = "flex",
-                  commentLines = List(
+              commentLines = List(
                 "The element behaves like a block element and lays out its content according",
                 "to the flexbox model",
               ),
@@ -1170,7 +1165,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "grid",
               domName = "grid",
-                  commentLines = List(
+              commentLines = List(
                 "The element behaves like a block element and lays out its content according",
                 "to the grid model",
               ),
@@ -1180,7 +1175,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "ruby",
               domName = "ruby",
-                  commentLines = List(
+              commentLines = List(
                 "The element behaves like an inline element and lays out its content according",
                 "to the ruby formatting model. It behaves like the corresponding HTML `<ruby>`",
                 "elements.",
@@ -1190,11 +1185,10 @@ object StyleTraitDefs {
           ),
 
           "Legacy values" -> List(
-
             StyleKeywordDef(
               scalaName = "inlineBlock",
               domName = "inline-block",
-                  commentLines = List(
+              commentLines = List(
                 "The element generates a block element box that will be flowed with",
                 "surrounding content as if it were a single inline box.",
               ),
@@ -1204,7 +1198,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "inlineFlex",
               domName = "inline-flex",
-                  commentLines = List(
+              commentLines = List(
                 "The element behaves like an inline element and lays out its content",
                 "according to the flexbox model",
               ),
@@ -1214,7 +1208,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "inlineGrid",
               domName = "inline-grid",
-                  commentLines = List(
+              commentLines = List(
                 "The element behaves like an inline element and lays out its content",
                 "according to the grid model",
               ),
@@ -1224,7 +1218,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "inlineTable",
               domName = "inline-table",
-                  commentLines = List(
+              commentLines = List(
                 "The inline-table value does not have a direct mapping in HTML. It behaves",
                 "like a table HTML element, but as an inline box, rather than a",
                 "block-level box. Inside the table box is a block-level context",
@@ -1234,7 +1228,6 @@ object StyleTraitDefs {
           ),
 
           "Box generation" -> List(
-
             StyleKeywordDef(
               scalaName = "none",
               domName = "none",
@@ -1253,7 +1246,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "contents",
               domName = "contents",
-                  commentLines = List(
+              commentLines = List(
                 "These elements don't produce a specific box by themselves.",
                 "They are replaced by their pseudo-box and their child boxes.",
               ),
@@ -1262,11 +1255,10 @@ object StyleTraitDefs {
           ),
 
           "List item" -> List(
-
             StyleKeywordDef(
               scalaName = "listItem",
               domName = "list-item",
-                  commentLines = List(
+              commentLines = List(
                 "The element generates a block box for the content and a separate list-item",
                 "inline box",
               ),
@@ -1275,11 +1267,10 @@ object StyleTraitDefs {
           ),
 
           "Table" -> List(
-
             StyleKeywordDef(
               scalaName = "table",
               domName = "table",
-                  commentLines = List(
+              commentLines = List(
                 "Behaves like the table HTML element. It defines a block-level box",
               ),
               docUrls = Nil,
@@ -1288,7 +1279,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableCaption",
               domName = "table-caption",
-                  commentLines = List(
+              commentLines = List(
                 "Behaves like the caption HTML element",
               ),
               docUrls = Nil,
@@ -1297,7 +1288,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableCell",
               domName = "table-cell",
-                  commentLines = List(
+              commentLines = List(
                 "Behaves like the td HTML element",
               ),
               docUrls = Nil,
@@ -1306,7 +1297,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableColumn",
               domName = "table-column",
-                  commentLines = List(
+              commentLines = List(
                 "These elements behave like the corresponding col HTML elements",
               ),
               docUrls = Nil,
@@ -1315,7 +1306,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableColumnGroup",
               domName = "table-column-group",
-                  commentLines = List(
+              commentLines = List(
                 "These elements behave like the corresponding colgroup HTML elements",
               ),
               docUrls = Nil,
@@ -1324,7 +1315,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableFooterGroup",
               domName = "table-footer-group",
-                  commentLines = List(
+              commentLines = List(
                 "These elements behave like the corresponding tfoot HTML elements",
               ),
               docUrls = Nil,
@@ -1333,7 +1324,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableHeaderGroup",
               domName = "table-header-group",
-                  commentLines = List(
+              commentLines = List(
                 "These elements behave like the corresponding thead HTML elements",
               ),
               docUrls = Nil,
@@ -1342,7 +1333,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableRow",
               domName = "table-row",
-                  commentLines = List(
+              commentLines = List(
                 "Behaves like the tr HTML element",
               ),
               docUrls = Nil,
@@ -1351,7 +1342,7 @@ object StyleTraitDefs {
             StyleKeywordDef(
               scalaName = "tableRowGroup",
               domName = "table-row-group",
-                  commentLines = List(
+              commentLines = List(
                 "These elements behave like the corresponding tbody HTML elements",
               ),
               docUrls = Nil,
@@ -1930,11 +1921,10 @@ object StyleTraitDefs {
       extendsUnits = Nil,
       keywordDefGroups = List(
         "" -> List(
-
           StyleKeywordDef(
             scalaName = "dotted",
             domName = "dotted",
-              commentLines = List(
+            commentLines = List(
               "Displays a series of rounded dots. The spacing of the dots are not",
               "defined by the specification and are implementation-specific. The radius",
               "of the dots is half the calculated border-right-width.",
@@ -1945,7 +1935,7 @@ object StyleTraitDefs {
           StyleKeywordDef(
             scalaName = "dashed",
             domName = "dashed",
-              commentLines = List(
+            commentLines = List(
               "Displays a series of short square-ended dashes or line segments. The exact",
               "size and Length of the segments are not defined by the specification and",
               "are implementation-specific.",
@@ -1956,7 +1946,7 @@ object StyleTraitDefs {
           StyleKeywordDef(
             scalaName = "solid",
             domName = "solid",
-              commentLines = List(
+            commentLines = List(
               "Displays a single, straight, solid line.",
             ),
             docUrls = Nil,
@@ -1965,11 +1955,10 @@ object StyleTraitDefs {
         ),
 
         "" -> List(
-
           StyleKeywordDef(
             scalaName = "double",
             domName = "double",
-              commentLines = List(
+            commentLines = List(
               "Displays two straight lines that add up to the pixel amount defined as",
               "border-width or border-right-width.",
             ),
@@ -1979,11 +1968,10 @@ object StyleTraitDefs {
         ),
 
         "" -> List(
-
           StyleKeywordDef(
             scalaName = "groove",
             domName = "groove",
-              commentLines = List(
+            commentLines = List(
               "Displays a border leading to a carved effect. It is the opposite of ridge.",
             ),
             docUrls = Nil,
@@ -1992,7 +1980,7 @@ object StyleTraitDefs {
           StyleKeywordDef(
             scalaName = "ridge",
             domName = "ridge",
-              commentLines = List(
+            commentLines = List(
               "Displays a border with a 3D effect, like if it is coming out of the page.",
               "It is the opposite of groove.",
             ),
@@ -2002,11 +1990,10 @@ object StyleTraitDefs {
         ),
 
         "" -> List(
-
           StyleKeywordDef(
             scalaName = "inset",
             domName = "inset",
-              commentLines = List(
+            commentLines = List(
               "Displays a border that makes the box appear embedded. It is the opposite",
               "of outset. When applied to a table cell with border-collapse set to",
               "collapse, this value behaves like groove.",
@@ -2017,7 +2004,7 @@ object StyleTraitDefs {
           StyleKeywordDef(
             scalaName = "outset",
             domName = "outset",
-              commentLines = List(
+            commentLines = List(
               "Displays a border that makes the box appear in 3D, embossed. It is the",
               "opposite of inset. When applied to a table cell with border-collapse set",
               "to collapse, this value behaves like ridge.",
@@ -3285,7 +3272,6 @@ object StyleTraitDefs {
       extendsTraits = List(valueTraits.None_, valueTraits.Auto_),
       extendsUnits = Nil,
       keywordDefGroups = OneList(
-
         StyleKeywordDef(
           scalaName = "none",
           domName = "none",

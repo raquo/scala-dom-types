@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Mouse Events: triggered by a mouse, or similar user actions. */
 object MouseEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onClick",
       domName = "click",
@@ -279,5 +278,5 @@ object MouseEventPropDefs {
     ),
 
   )
-  
+
 }

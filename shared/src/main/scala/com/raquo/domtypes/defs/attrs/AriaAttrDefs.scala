@@ -12,7 +12,6 @@ import com.raquo.domtypes.common.{AnyTagType, AttrDef}
 object AriaAttrDefs {
 
   val defs: List[AttrDef] = List(
-
     AttrDef(
       tagType = AnyTagType,
       scalaName = "activeDescendant",

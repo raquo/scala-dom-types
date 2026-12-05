@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Keyboard Events - triggered by user actions on the keyboard */
 object KeyboardEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onKeyDown",
       domName = "keydown",
@@ -54,5 +53,5 @@ object KeyboardEventPropDefs {
     ),
 
   )
-  
+
 }

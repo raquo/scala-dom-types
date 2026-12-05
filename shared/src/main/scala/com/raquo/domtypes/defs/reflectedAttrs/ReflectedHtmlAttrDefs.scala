@@ -22,7 +22,6 @@ import com.raquo.domtypes.common.ReflectedHtmlAttrDef
 object ReflectedHtmlAttrDefs {
 
   val defs: List[ReflectedHtmlAttrDef] = List(
-
     ReflectedHtmlAttrDef(
       scalaName = "accept",
       domAttrName = "accept",

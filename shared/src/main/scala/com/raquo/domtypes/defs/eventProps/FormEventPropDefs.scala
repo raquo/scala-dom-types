@@ -4,9 +4,8 @@ import com.raquo.domtypes.common.EventPropDef
 
 /** Events related to inputs and forms */
 object FormEventPropDefs {
-  
+
   val defs: List[EventPropDef] = List(
-    
     EventPropDef(
       scalaName = "onChange",
       domName = "change",
@@ -147,5 +146,5 @@ object FormEventPropDefs {
     ),
 
   )
-  
+
 }

@@ -6,7 +6,6 @@ import com.raquo.domtypes.common.PropDef
 object PropDefs {
 
   val defs: List[PropDef] = List(
-
     PropDef(
       scalaName = "indeterminate",
       domName = "indeterminate",
@@ -40,8 +39,7 @@ object PropDefs {
         "",
         "See also: `defaultChecked` prop / attribute" // #TODO[Docs] link to my docs?
       ),
-      docUrls = List(
-      ),
+      docUrls = Nil,
     ),
 
     PropDef(
@@ -59,8 +57,7 @@ object PropDefs {
         "",
         "See also: `defaultSelected` prop / attribute" // #TODO[Docs] link to my docs?
       ),
-      docUrls = List(
-      ),
+      docUrls = Nil,
     ),
 
     PropDef(
@@ -77,8 +74,7 @@ object PropDefs {
         "",
         "See also: `defaultValue` prop / attribute" // #TODO[Docs] link to my docs?
       ),
-      docUrls = List(
-      ),
+      docUrls = Nil,
     ),
 
   )
