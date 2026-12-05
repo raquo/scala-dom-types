@@ -20,6 +20,7 @@ As an end user, the only breaking chages you care about in this log are renaming
 * New: More dynamic / small / large viewport and container query units like `dvh`
 * Fix: Update test fixture's `calc` and gradient encoders to match new Laminar logic (better / stricter validation)
 * Doc: Misc comment fixes in type listings
+* Doc: AI-friendly contribution guide (`notes/AddingKeys.md`)
 
 #### v19.0.2 – Sep 2026
 

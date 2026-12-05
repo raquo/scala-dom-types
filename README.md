@@ -50,27 +50,19 @@ Please use [Github issues](https://github.com/raquo/scala-dom-types/issues) for 
 
 ## Contributing
 
-**Q: I want to add an element tag / attribute / prop / etc.**
+**Q: I want to add a new key (element tag / attribute / prop / etc.)**
 
-**A:** Awesome! It might seem daunting the first time, but it's not hard. Here's how to add a new **key** (i.e. tag / property / attribute / event / etc.):
+**A:** It's quite easy. Point your AI agent to [notes/AddingKeys.md](notes/AddingKeys.md), or execute the instructions manually. In short:
 
-1. Find the documentation for it on [MDN](https://developer.mozilla.org/en-US/), for example [gap](https://developer.mozilla.org/en-US/docs/Web/CSS/gap).
+1. Find the key's documentation on [MDN](https://developer.mozilla.org/en-US/), for example [gap](https://developer.mozilla.org/en-US/docs/Web/CSS/gap), and check that MDN marks it as _Baseline_. Keys with limited availability need a good reason, explained in the PR.
 
-2. Confirm that it's reasonably well supported by browsers. Support by latest Firefox and Chrome is the bare minimum. [example](https://caniuse.com/?search=gap).
+2. Add a definition for the key to one of the files in the [shared/main/.../defs](https://github.com/raquo/scala-dom-types/tree/master/shared/src/main/scala/com/raquo/domtypes/defs) folder, next to similar keys. Make sure to use the right codec, value type, and follow the guide for CSS keyword traits and units, and for naming.
 
-3. If it's a property or an attribute, figure out whether it's: (a) non-reflected attribute, (b) non-reflected property, or (c) reflected property. The latter are pretty common. Read the MDN docs, read the docs below, and see other reflected properties we defined for reference.
+3. Run `sbt test`. This regenerates the sample code in [js/test/.../defs](https://github.com/raquo/scala-dom-types/tree/master/js/src/test/scala/com/thirdparty/defs), and checks that it compiles. Make sure to commit the generated code too, but don't edit it by hand.
 
-4. If applicable, figure out the type of values that this attribute / property / etc. accepts, or the type of events that it fires. See MDN docs for that. Note that we only care about the type that we can write into it, not the type we can read from it (the latter often includes `null` or `js.undefined`). See what codec(s) our other properties of the same type use, it's probably an "as-is" codec like StringAsIsCodec. See the docs on codecs below.
+4. Send a PR, with links to the MDN docs. I'll check everything.
 
-5. Figure out what the new key should be called, according to the naming convention documented below.
-
-6. You now have enough information to easily test your understanding. For Laminar, try using `htmlAttr` / `htmlProp` / `styleProp` / `eventProp` / etc. locally as [suggested here](https://laminar.dev/documentation#missing-keys). For example: `styleProp("gap") := "20px"`. For other UI libraries using _Scala DOM Types_, see their docs.
-
-7. If everything is looking good, you can now add the information necessary to create an SDT definition for this key. Add it to one of the traits in the [shared/main/.../defs](https://github.com/raquo/scala-dom-types/tree/master/shared/src/main/scala/com/raquo/domtypes/defs) folder. Look at how other keys are done, and follow the lead. CSS props require a bit more annotation than others. Look at our defs for other CSS props of the same type to see which `valueTraits`, `valueUnits`, and `implName` to specify.
-
-8. Run `sbt test` before committing. This will make a few sanity checks, and generate sample code found in [js/test/.../defs](https://github.com/raquo/scala-dom-types/tree/master/js/src/test/scala/com/thirdparty/defs). You should commit that generated code too.
-
-9. And that's it. Send this PR, and I'll check everything (_make sure to provide links to MDN docs!_). You are not blocked by SDT releases – just keep using the temporary syntax from step 6 until the thing you've added to SDT lands in Laminar / Calico / etc.
+You are not blocked by _Scala DOM Types_ releases. Until the new key lands in Laminar / Calico / etc., you can use it via `htmlAttr` / `htmlProp` / `styleProp` / `eventProp` / etc. as [suggested here](https://laminar.dev/documentation#missing-keys), for example: `styleProp("gap") := "20px"`. For other UI libraries using _Scala DOM Types_, see their docs.
 
 If this is too much for you right now, or if you're not sure about something, open an issue or ask on Laminar discord.
 
