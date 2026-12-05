@@ -312,6 +312,7 @@ Below are the `scalaName`-s of the DOM attributes / props / etc. For the record,
 #### CSS Style Props
 
 * `content` prop is named `contentCss` to avoid using a common name
+* `filter` prop is named `filterCss` to avoid using a common name
 * `quotes` prop is named `quotesCss` to avoid interfering with Scala 3 macro authoring
 * `min()` and `max()` CSS function helpers are named `minOf` and `maxOf`, so that e.g. `width.minOf` (which sets `width: min(...)`) is not confused with the `min-width` CSS prop.
 

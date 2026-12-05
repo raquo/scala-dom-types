@@ -96,7 +96,8 @@ New names for `valueTypes`, `implNames`, `valueTraits`, and `valueUnits` all go 
 Every key has a `domName` (the native name) and a canonical `scalaName`. Most of the time the `scalaName` is just the camelCased `domName` (`datalist` → `dataList`, `aspect-ratio` → `aspectRatio`). Deviate from that only for one of these reasons:
 
 - **Avoid Scala reserved words:** e.g. `for` → `forId`, `type` → `typ` (with aliases `tpe` and `` `type` ``).
-- **Free up good names for end user code:** short generic names that users commonly want for their own variables get a suffix, e.g. `idAttr`, `nameAttr`, `stepAttr`, `minAttr`, `contentCss`, `htmlRootTag`, `titleTag`, `linkTag`.
+- **Free up good names for end user code:** short generic names that users commonly want for their own variables get a suffix, e.g. `idAttr`, `nameAttr`, `stepAttr`, `minAttr`, `contentCss`, `filterCss`. This is separate from the conflict check below: a name can be free of conflicts within Scala DOM Types, and still be too common.
+  - Test: would a user plausibly name a local variable or method this, e.g. `val content = ...` or `def filter(...)`? If yes, add the suffix.
 - **Avoid conflicts within one namespace:** keys that are imported together must not collide. E.g. the HTML `width` attribute is `widthAttr`, because the `width` CSS prop lives in the same `L` namespace. SVG and MathML `width` attributes keep their name, because they live in a separate namespace (`svg.width`). `CompileSpec` catches collisions between keys that it mixes into the same object (e.g. `html` includes HTML tags, attributes, props, event props and style props), because they fail to compile.
 - **Don't be confusable with other keys:** e.g. the `min()` CSS function helper is `minOf`, so that `width.minOf` is not mistaken for the `min-width` prop.
 - **Fix misleading DOM names:** the `value` attribute is `defaultValue`, because it behaves like the `defaultValue` DOM prop, not the `value` prop (same for `defaultChecked`, `defaultSelected`).
@@ -107,6 +108,11 @@ When renaming, keep the name discoverable: it should start with the native name 
 Every name that deviates from the camelCased `domName` must be listed in the "Naming Differences" section of [README.md](../README.md).
 
 Also check new names against existing keys, keywords, and unit helpers that could end up in the same scope (e.g. a new keyword on a trait that a prop shares with a unit helper of the same name).
+
+
+### Changelog
+
+Add a short entry for every user-facing change to the topmost (unreleased) section of [CHANGELOG.md](../CHANGELOG.md), following the existing entries' style: a `New:` / `Fix:` / `Naming:` / `API:` / `Doc:` prefix, and **bold** for breaking changes, e.g. renamings, codec changes, and value type changes. Mention non-obvious `scalaName`-s, e.g. "`filter` (named `filterCss`)". Group related keys into one entry. Summarize if adding too many keys at once. If the latest version in the changelog is already released, put the line in a new undated "master" version. 
 
 
 ### Bringing changes into Laminar

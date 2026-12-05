@@ -30,6 +30,8 @@ object StyleDefs {
 
     val colorStyle = "colorStyle"
 
+    val colorAutoStyle = "colorAutoStyle"
+
     val flexPositionStyle = "flexPositionStyle"
 
     val imageStyle = "imageStyle"
