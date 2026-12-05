@@ -2471,6 +2471,22 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "outlineOffset",
+      domName = "outline-offset",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The outline-offset CSS property sets the amount of space between an outline",
+        "and the edge or border of an element.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/outline-offset",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "overflow",
       domName = "overflow",
       valueType = valueTypes.String,
@@ -2904,13 +2920,78 @@ object StylePropDefs {
       valueType = valueTypes.String,
       valueTraits = List(valueTraits.TextDecoration),
       valueUnits = Nil,
-      implName = implNames.textDecorationStyle,
+      implName = implNames.textDecorationLineStyle,
       commentLines = List(
         "The text-decoration CSS property is used to set the text formatting to",
         "underline, overline, line-through or blink.",
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "textDecorationColor",
+      domName = "text-decoration-color",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Color),
+      valueUnits = List(valueUnits.Color),
+      implName = implNames.colorStyle,
+      commentLines = List(
+        "The text-decoration-color CSS property sets the color of decorations added",
+        "to text by text-decoration-line.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-color",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "textDecorationLine",
+      domName = "text-decoration-line",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.TextDecoration),
+      valueUnits = Nil,
+      implName = implNames.textDecorationLineStyle,
+      commentLines = List(
+        "The text-decoration-line CSS property sets the kind of decoration that is",
+        "used on text in an element, such as an underline or overline.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-line",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "textDecorationStyle",
+      domName = "text-decoration-style",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.TextDecorationStyle),
+      valueUnits = Nil,
+      implName = implNames.textDecorationStyleStyle,
+      commentLines = List(
+        "The text-decoration-style CSS property sets the style of the lines",
+        "specified by text-decoration-line.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-style",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "textDecorationThickness",
+      domName = "text-decoration-thickness",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.TextDecorationThickness),
+      valueUnits = Nil,
+      implName = implNames.textDecorationThicknessStyle,
+      commentLines = List(
+        "The text-decoration-thickness CSS property sets the stroke thickness of the",
+        "decoration line that is used on text in an element, such as a line-through,",
+        "underline, or overline.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-thickness",
       ),
     ),
 
@@ -2985,6 +3066,24 @@ object StylePropDefs {
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "textUnderlineOffset",
+      domName = "text-underline-offset",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The text-underline-offset CSS property sets the offset distance of an",
+        "underline text decoration line from its original position.",
+        "",
+        "It is not part of the text-decoration shorthand.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/text-underline-offset",
       ),
     ),
 

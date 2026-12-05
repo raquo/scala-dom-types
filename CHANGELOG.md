@@ -13,8 +13,9 @@ As an end user, the only breaking chages you care about in this log are renaming
 * New: `user-select` CSS prop
 * New: `inset` (incl. logical `inset-block-*` / `inset-inline-*`), `aspect-ratio`, `object-fit` and `object-position` CSS props
 * New: `accent-color`, `caret-color`, `filter` (named `filterCss`) and `backdrop-filter` CSS props
+* New: `outline-offset`, `text-decoration-*`, and `text-underline-offset` CSS props
 * **New: Keyword traits for many more CSS props**, e.g. `background-position`, `background-repeat`, `animation-*`, `font-family`, `resize`, `isolation`, `caption-side`, `column-fill`, `transform-style`, and border widths and styles. Some props also get `none` / `normal` / `auto` keywords, and new keywords like `position: sticky` and `column-span: all`.
-  * Some library-internal `implName`-s are renamed or replaced, e.g. `lineStyle` → `borderLineStyle`, `minLengthStyle` / `maxLengthStyle` → `minMaxLength*Style`
+  * Some library-internal `implName`-s are renamed or replaced, e.g. `lineStyle` → `borderLineStyle`, `textDecorationStyle` → `textDecorationLineStyle`, `minLengthStyle` / `maxLengthStyle` → `minMaxLength*Style`
 * **API: More precise value types for some CSS props**, e.g. `fontWeight` (allows `Int` now) and `lineHeight` (allows unitless `Double` now)
 * **New: `Angle` and `TimingFunction` style unit traits**
 * New: More `calc`-like helpers: `minOf` / `maxOf` / `clamp` (`Calc`)

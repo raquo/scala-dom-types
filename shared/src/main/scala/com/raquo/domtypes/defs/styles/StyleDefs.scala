@@ -162,7 +162,11 @@ object StyleDefs {
 
     val tableLayoutStyle = "tableLayoutStyle"
 
-    val textDecorationStyle = "textDecorationStyle"
+    val textDecorationLineStyle = "textDecorationLineStyle"
+
+    val textDecorationStyleStyle = "textDecorationStyleStyle"
+
+    val textDecorationThicknessStyle = "textDecorationThicknessStyle"
 
     val textOverflowStyle = "textOverflowStyle"
 
@@ -305,6 +309,10 @@ object StyleDefs {
     val TableLayout = "TableLayout"
 
     val TextDecoration = "TextDecoration"
+
+    val TextDecorationStyle = "TextDecorationStyle"
+
+    val TextDecorationThickness = "TextDecorationThickness"
 
     val TextOverflow = "TextOverflow"
 

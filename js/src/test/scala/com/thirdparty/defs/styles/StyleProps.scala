@@ -95,6 +95,9 @@ trait StyleProps {
   protected def textAlignStyle(key: String): StyleProp[String] with s.TextAlign =
     new StyleProp[String](key) with s.TextAlign
 
+  protected def textDecorationLineStyle(key: String): StyleProp[String] with s.TextDecoration =
+    new StyleProp[String](key) with s.TextDecoration
+
   protected def timeStyle(key: String): StyleProp[String] with u.Time[DSP] =
     new StyleProp[String](key) with u.Time[DSP]
 
@@ -233,8 +236,11 @@ trait StyleProps {
   protected def tableLayoutStyle(key: String): StyleProp[String] with s.TableLayout =
     new StyleProp[String](key) with s.TableLayout
 
-  protected def textDecorationStyle(key: String): StyleProp[String] with s.TextDecoration =
-    new StyleProp[String](key) with s.TextDecoration
+  protected def textDecorationStyleStyle(key: String): StyleProp[String] with s.TextDecorationStyle =
+    new StyleProp[String](key) with s.TextDecorationStyle
+
+  protected def textDecorationThicknessStyle(key: String): StyleProp[String] with s.TextDecorationThickness =
+    new StyleProp[String](key) with s.TextDecorationThickness
 
   protected def textOverflowStyle(key: String): StyleProp[String] with s.TextOverflow =
     new StyleProp[String](key) with s.TextOverflow
@@ -1767,6 +1773,15 @@ trait StyleProps {
 
 
   /**
+    * The outline-offset CSS property sets the amount of space between an outline
+    * and the edge or border of an element.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/outline-offset outline-offset @ MDN]]
+    */
+  lazy val outlineOffset: StyleProp[String] with u.Length[DSP] = lengthStyle("outline-offset")
+
+
+  /**
     * The overflow CSS property specifies whether to clip content, render scroll
     * bars or display overflow content of a block-level element.
     *
@@ -2036,7 +2051,44 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration text-decoration @ MDN]]
     */
-  lazy val textDecoration: StyleProp[String] with s.TextDecoration = textDecorationStyle("text-decoration")
+  lazy val textDecoration: StyleProp[String] with s.TextDecoration = textDecorationLineStyle("text-decoration")
+
+
+  /**
+    * The text-decoration-color CSS property sets the color of decorations added
+    * to text by text-decoration-line.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-color text-decoration-color @ MDN]]
+    */
+  lazy val textDecorationColor: StyleProp[String] with s.Color with u.Color[SSS] = colorStyle("text-decoration-color")
+
+
+  /**
+    * The text-decoration-line CSS property sets the kind of decoration that is
+    * used on text in an element, such as an underline or overline.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-line text-decoration-line @ MDN]]
+    */
+  lazy val textDecorationLine: StyleProp[String] with s.TextDecoration = textDecorationLineStyle("text-decoration-line")
+
+
+  /**
+    * The text-decoration-style CSS property sets the style of the lines
+    * specified by text-decoration-line.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-style text-decoration-style @ MDN]]
+    */
+  lazy val textDecorationStyle: StyleProp[String] with s.TextDecorationStyle = textDecorationStyleStyle("text-decoration-style")
+
+
+  /**
+    * The text-decoration-thickness CSS property sets the stroke thickness of the
+    * decoration line that is used on text in an element, such as a line-through,
+    * underline, or overline.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-decoration-thickness text-decoration-thickness @ MDN]]
+    */
+  lazy val textDecorationThickness: StyleProp[String] with s.TextDecorationThickness = textDecorationThicknessStyle("text-decoration-thickness")
 
 
   /**
@@ -2083,6 +2135,17 @@ trait StyleProps {
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform text-transform @ MDN]]
     */
   lazy val textTransform: StyleProp[String] with s.TextTransform = textTransformStyle("text-transform")
+
+
+  /**
+    * The text-underline-offset CSS property sets the offset distance of an
+    * underline text decoration line from its original position.
+    *
+    * It is not part of the text-decoration shorthand.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/text-underline-offset text-underline-offset @ MDN]]
+    */
+  lazy val textUnderlineOffset: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("text-underline-offset")
 
 
   /**

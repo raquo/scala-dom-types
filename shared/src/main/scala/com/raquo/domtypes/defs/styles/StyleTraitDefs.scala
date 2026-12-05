@@ -3033,6 +3033,76 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.TextDecorationStyle,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "solid",
+          domName = "solid",
+          commentLines = List(
+            "Draws a single line.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "double",
+          domName = "double",
+          commentLines = List(
+            "Draws a double line.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "dotted",
+          domName = "dotted",
+          commentLines = List(
+            "Draws a dotted line.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "dashed",
+          domName = "dashed",
+          commentLines = List(
+            "Draws a dashed line.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "wavy",
+          domName = "wavy",
+          commentLines = List(
+            "Draws a wavy line.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.TextDecorationThickness,
+      extendsTraits = List(valueTraits.Auto_, valueTraits.LineWidth),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "fromFont",
+          domName = "from-font",
+          commentLines = List(
+            "Use the thickness preferred by the font file, or auto if it has none.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.TextOverflow,
       extendsTraits = Nil,
       extendsUnits = Nil,
