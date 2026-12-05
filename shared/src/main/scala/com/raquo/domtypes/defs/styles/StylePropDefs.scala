@@ -2781,6 +2781,25 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "paintOrder",
+      domName = "paint-order",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.PaintOrder),
+      valueUnits = Nil,
+      implName = implNames.paintOrderStyle,
+      commentLines = List(
+        "The paint-order CSS property sets the order in which the fill, stroke, and",
+        "markers of SVG shapes and text are painted. Also applies to HTML text,",
+        "e.g. to draw a -webkit-text-stroke outline behind the text.",
+        "",
+        "Accepts normal, or up to three of fill, stroke, markers, e.g. \"stroke fill\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "perspective",
       domName = "perspective",
       valueType = valueTypes.String,

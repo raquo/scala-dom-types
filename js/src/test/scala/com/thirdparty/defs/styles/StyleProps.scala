@@ -227,6 +227,9 @@ trait StyleProps {
   protected def overflowWrapStyle(key: String): StyleProp[String] with s.OverflowWrap =
     new StyleProp[String](key) with s.OverflowWrap
 
+  protected def paintOrderStyle(key: String): StyleProp[String] with s.PaintOrder =
+    new StyleProp[String](key) with s.PaintOrder
+
   protected def pointerEventsStyle(key: String): StyleProp[String] with s.PointerEvents =
     new StyleProp[String](key) with s.PointerEvents
 
@@ -1986,6 +1989,18 @@ trait StyleProps {
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/page-break-inside page-break-inside @ MDN]]
     */
   lazy val pageBreakInside: StyleProp[String] with s.PageBreak = pageBreakStyle("page-break-inside")
+
+
+  /**
+    * The paint-order CSS property sets the order in which the fill, stroke, and
+    * markers of SVG shapes and text are painted. Also applies to HTML text,
+    * e.g. to draw a -webkit-text-stroke outline behind the text.
+    *
+    * Accepts normal, or up to three of fill, stroke, markers, e.g. "stroke fill".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order paint-order @ MDN]]
+    */
+  lazy val paintOrder: StyleProp[String] with s.PaintOrder = paintOrderStyle("paint-order")
 
 
   /**

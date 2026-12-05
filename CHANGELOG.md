@@ -16,6 +16,7 @@ As an end user, the only breaking chages you care about in this log are renaming
 * New: `outline-offset`, `text-decoration-*`, and `text-underline-offset` CSS props
 * New: `order` CSS prop (named `orderCss`)
 * New: Scroll-related CSS props: `scroll-behavior`, `scroll-margin-*` and `scroll-padding-*`, `scroll-snap-align` / `-stop` / `-type`, `overscroll-behavior` (incl. `-x` / `-y`), `scrollbar-gutter` and `scrollbar-width`
+* New: `paint-order` CSS prop
 * **New: Keyword traits for many more CSS props**, e.g. `background-position`, `background-repeat`, `animation-*`, `font-family`, `resize`, `isolation`, `caption-side`, `column-fill`, `transform-style`, and border widths and styles. Some props also get `none` / `normal` / `auto` keywords, and new keywords like `position: sticky` and `column-span: all`.
   * Some library-internal `implName`-s are renamed or replaced, e.g. `lineStyle` → `borderLineStyle`, `textDecorationStyle` → `textDecorationLineStyle`, `minLengthStyle` / `maxLengthStyle` → `minMaxLength*Style`
 * **API: More precise value types for some CSS props**, e.g. `fontWeight` (allows `Int` now) and `lineHeight` (allows unitless `Double` now)

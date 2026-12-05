@@ -2670,6 +2670,41 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.PaintOrder,
+      extendsTraits = List(valueTraits.Normal_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "fill",
+          domName = "fill",
+          commentLines = List(
+            "Paint fill first, then the other parts in their default order.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "stroke",
+          domName = "stroke",
+          commentLines = List(
+            "Paint stroke first, then the other parts in their default order.",
+            "E.g. to draw a text outline behind the text's fill.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "markers",
+          domName = "markers",
+          commentLines = List(
+            "Paint markers first, then the other parts in their default order.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.PointerEvents,
       extendsTraits = List(valueTraits.None_, valueTraits.Auto_),
       extendsUnits = Nil,

@@ -156,6 +156,8 @@ object StyleDefs {
 
     val overscrollBehaviorStyle = "overscrollBehaviorStyle"
 
+    val paintOrderStyle = "paintOrderStyle"
+
     val pointerEventsStyle = "pointerEventsStyle"
 
     val positionStyle = "positionStyle"
@@ -315,6 +317,8 @@ object StyleDefs {
     val OverflowWrap = "OverflowWrap"
 
     val OverscrollBehavior = "OverscrollBehavior"
+
+    val PaintOrder = "PaintOrder"
 
     val PointerEvents = "PointerEvents"
 
