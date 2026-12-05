@@ -5,7 +5,7 @@ import com.thirdparty.defs.complex.{ComplexHtmlKeys, ComplexSvgKeys}
 import com.thirdparty.defs.eventProps.{DocumentEventProps, GlobalEventProps, WindowEventProps}
 import com.thirdparty.defs.props.Props
 import com.thirdparty.defs.styles.StyleProps
-import com.thirdparty.defs.styles.units.{Calc, Color, Gradient, Length, Time, Url}
+import com.thirdparty.defs.styles.units.{Angle, Calc, Color, Gradient, Length, Time, TimingFunction, Url}
 import com.thirdparty.defs.tags.{HtmlTags, MathMlTags, SvgTags}
 import com.thirdparty.keys.{DerivedStyleBuilder, DerivedStyleProp, StyleBuilder, StyleProp}
 import com.thirdparty.setters.StyleSetter
@@ -91,6 +91,8 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
   with Gradient[StyleEncoder]
   with Length[StyleEncoder]
   with Time[StyleEncoder]
+  with Angle[StyleEncoder]
+  with TimingFunction[String]
   with Calc[StyleEncoder] {
 
     override protected def styleSetter(value: String): String = value
@@ -223,6 +225,30 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
     assert(html.color.transparent.value == "transparent")
     assert(html.isolation.isolate.value == "isolate")
     assert(html.alignSelf.auto.value == "auto")
+
+    // Numeric value types
+    val s7: StyleSetter[Int | String, Int | String] = html.fontWeight := 600
+    assert(html.fontWeight.bold.value == "bold")
+    val s8: StyleSetter[Double | String, Double | String] = html.lineHeight := 1.5
+    assert((html.lineHeight.em := 1.2).value == "1.2em")
+
+    // Timing functions: keywords and multi-param functions
+    assert(html.transitionTimingFunction.easeInOut.value == "ease-in-out")
+    assert(html.animationTimingFunction.cubicBezier(0.1, 0.7, 1.0, 0.1).value == "cubic-bezier(0.1, 0.7, 1, 0.1)")
+    assert(style.steps(4) == "steps(4)")
+
+    // Math functions and newer units
+    assert((html.width.clamp := "1rem, 50%, 30rem").value == "clamp(1rem, 50%, 30rem)")
+    assert((html.height.dvh := 100).value == "100dvh")
+    assert(style.oklch(0.7, 0.1, 200) == "oklch(0.7 0.1 200)")
+
+    // Alpha within rounding error of 0 or 1 is snapped; opaque alpha is omitted
+    assert(style.oklch(0.7, 0.1, 200, 0.5) == "oklch(0.7 0.1 200 / 0.5)")
+    assert(style.oklch(0.7, 0.1, 200, 1 - 1e-12) == "oklch(0.7 0.1 200)")
+    assert(style.hsl(10, 20, 30, 1e-12) == "hsl(10 20% 30% / 0)")
+    assert(style.hsla(10, 20, 30, 1e-12) == "hsla(10, 20%, 30%, 0)")
+    assert(style.rgba(1, 2, 3, 1 - 1e-12) == "rgba(1, 2, 3, 1)")
+    assert(style.deg(45) == "45deg")
 
     html.background.url: DerivedStyleProp[String]
     (html.background.url := "https://laminar.dev").value == """url("https://laminar.dev")"""

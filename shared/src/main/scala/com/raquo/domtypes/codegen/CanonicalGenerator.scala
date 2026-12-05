@@ -77,7 +77,7 @@ class CanonicalGenerator(
   ): String = {
     val typeParams = unitTraitName match {
       case "Length" => s"$derivedKeyKindAlias${lengthUnitsNumType.map(", " + _).getOrElse("")}"
-      case "Color" => s"$setterTypeAlias"
+      case "Color" | "TimingFunction" => s"$setterTypeAlias"
       case _ => derivedKeyKindAlias
     }
     styleUnitTraitsPackageAlias + "." + unitTraitName + "[" + typeParams + "]"

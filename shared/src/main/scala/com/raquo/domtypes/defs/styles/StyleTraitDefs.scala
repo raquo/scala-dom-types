@@ -97,6 +97,77 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.AnimationDirection,
+      extendsTraits = List(valueTraits.Normal_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "reverse",
+          domName = "reverse",
+          commentLines = List(
+            "Each cycle plays backwards, from the last keyframe to the first.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "alternate",
+          domName = "alternate",
+          commentLines = List(
+            "Cycles alternate direction, starting forwards.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "alternateReverse",
+          domName = "alternate-reverse",
+          commentLines = List(
+            "Cycles alternate direction, starting backwards.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.AnimationFillMode,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "forwards",
+          domName = "forwards",
+          commentLines = List(
+            "After the animation ends, the element keeps the styles of the last keyframe.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "backwards",
+          domName = "backwards",
+          commentLines = List(
+            "During the delay before the animation starts, the element already has",
+            "the styles of the first keyframe.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "both",
+          domName = "both",
+          commentLines = List(
+            "Applies both `forwards` and `backwards`.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.AnimationIterationCount_,
       extendsTraits = Nil,
       extendsUnits = Nil,
@@ -106,6 +177,32 @@ object StyleTraitDefs {
           domName = "infinite",
           commentLines = List(
             "The animation repeats forever.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.AnimationPlayState,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "running",
+          domName = "running",
+          commentLines = List(
+            "The animation is playing.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "paused",
+          domName = "paused",
+          commentLines = List(
+            "The animation is paused.",
           ),
           docUrls = Nil,
         ),
@@ -250,6 +347,69 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.BackgroundRepeat,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "repeat",
+          domName = "repeat",
+          commentLines = List(
+            "Repeats the image in both directions. The last image is clipped if it does not fit.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "repeatX",
+          domName = "repeat-x",
+          commentLines = List(
+            "Repeats the image horizontally only.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "repeatY",
+          domName = "repeat-y",
+          commentLines = List(
+            "Repeats the image vertically only.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "noRepeat",
+          domName = "no-repeat",
+          commentLines = List(
+            "Shows the image only once.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "space",
+          domName = "space",
+          commentLines = List(
+            "Repeats the image as many times as fits without clipping,",
+            "spreading the extra space between the images.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "round",
+          domName = "round",
+          commentLines = List(
+            "Repeats the image as many times as fits, scaling the images to leave no gaps.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.BackgroundSize,
       extendsTraits = List(valueTraits.Auto_),
       extendsUnits = List(valueUnits.Length),
@@ -340,6 +500,32 @@ object StyleTraitDefs {
           scalaName = "contentBox",
           domName = "content-box",
           commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.CaptionSide,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "top",
+          domName = "top",
+          commentLines = List(
+            "The caption is placed above the table.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "bottom",
+          domName = "bottom",
+          commentLines = List(
+            "The caption is placed below the table.",
+          ),
           docUrls = Nil,
         ),
 
@@ -529,6 +715,23 @@ object StyleTraitDefs {
           scalaName = "yellow",
           domName = "yellow",
           commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ColumnFill,
+      extendsTraits = List(valueTraits.Auto_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "balance",
+          domName = "balance",
+          commentLines = List(
+            "Content is divided evenly between columns.",
+          ),
           docUrls = Nil,
         ),
 
@@ -1384,6 +1587,121 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.FontFamily,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "serif",
+          domName = "serif",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "sansSerif",
+          domName = "sans-serif",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "monospace",
+          domName = "monospace",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "cursive",
+          domName = "cursive",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "fantasy",
+          domName = "fantasy",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "systemUi",
+          domName = "system-ui",
+          commentLines = List(
+            "The default UI font of the operating system.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "uiSerif",
+          domName = "ui-serif",
+          commentLines = List(
+            "The default serif UI font of the operating system.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "uiSansSerif",
+          domName = "ui-sans-serif",
+          commentLines = List(
+            "The default sans-serif UI font of the operating system.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "uiMonospace",
+          domName = "ui-monospace",
+          commentLines = List(
+            "The default monospace UI font of the operating system.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "uiRounded",
+          domName = "ui-rounded",
+          commentLines = List(
+            "The default rounded UI font of the operating system.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "math",
+          domName = "math",
+          commentLines = List(
+            "Font for mathematical expressions.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "emoji",
+          domName = "emoji",
+          commentLines = List(
+            "Font for emoji characters.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "fangsong",
+          domName = "fangsong",
+          commentLines = List(
+            "Chinese Fang Song typeface, between serif and cursive.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.FontFeatureSettings,
       extendsTraits = List(valueTraits.Normal_),
       extendsUnits = Nil,
@@ -1520,7 +1838,7 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
-      scalaName = valueTraits.FontWeight,
+      scalaName = valueTraits.FontWeight_,
       extendsTraits = List(valueTraits.Normal_),
       extendsUnits = Nil,
       keywordDefGroups = OneList(
@@ -2498,6 +2816,59 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.Resize,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "both",
+          domName = "both",
+          commentLines = List(
+            "Resizable horizontally and vertically.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "horizontal",
+          domName = "horizontal",
+          commentLines = List(
+            "Resizable horizontally only.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "vertical",
+          domName = "vertical",
+          commentLines = List(
+            "Resizable vertically only.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "block",
+          domName = "block",
+          commentLines = List(
+            "Resizable in the block direction (vertically in horizontal writing modes).",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "inline",
+          domName = "inline",
+          commentLines = List(
+            "Resizable in the inline direction (horizontally in horizontal writing modes).",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.TableLayout,
       extendsTraits = List(valueTraits.Auto_),
       extendsUnits = Nil,
@@ -2756,6 +3127,105 @@ object StyleTraitDefs {
           scalaName = "underRight",
           domName = "under right",
           commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.TimingFunction,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "ease",
+          domName = "ease",
+          commentLines = List(
+            "Speeds up at the start, then slows down towards the end. Same as",
+            "`cubic-bezier(0.25, 0.1, 0.25, 1)`. This is the default.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "linear",
+          domName = "linear",
+          commentLines = List(
+            "Constant speed. Same as `cubic-bezier(0, 0, 1, 1)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "easeIn",
+          domName = "ease-in",
+          commentLines = List(
+            "Starts slowly, then speeds up. Same as `cubic-bezier(0.42, 0, 1, 1)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "easeOut",
+          domName = "ease-out",
+          commentLines = List(
+            "Starts quickly, then slows down. Same as `cubic-bezier(0, 0, 0.58, 1)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "easeInOut",
+          domName = "ease-in-out",
+          commentLines = List(
+            "Starts slowly, speeds up, then slows down. Same as",
+            "`cubic-bezier(0.42, 0, 0.58, 1)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "stepStart",
+          domName = "step-start",
+          commentLines = List(
+            "Jumps to the end state immediately. Same as `steps(1, jump-start)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "stepEnd",
+          domName = "step-end",
+          commentLines = List(
+            "Stays in the start state until the end. Same as `steps(1, jump-end)`.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.TransformStyle,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "flat",
+          domName = "flat",
+          commentLines = List(
+            "Children are flattened into the plane of the element.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "preserve3d",
+          domName = "preserve-3d",
+          commentLines = List(
+            "Children are positioned in the 3D space shared with the element.",
+          ),
           docUrls = Nil,
         ),
 

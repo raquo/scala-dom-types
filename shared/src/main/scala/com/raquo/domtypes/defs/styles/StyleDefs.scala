@@ -70,7 +70,13 @@ object StyleDefs {
 
     val alignContentStyle = "alignContentStyle"
 
+    val animationDirectionStyle = "animationDirectionStyle"
+
+    val animationFillModeStyle = "animationFillModeStyle"
+
     val animationIterationCountStyle = "animationIterationCountStyle"
+
+    val animationPlayStateStyle = "animationPlayStateStyle"
 
     val backfaceVisibilityStyle = "backfaceVisibilityStyle"
 
@@ -78,13 +84,19 @@ object StyleDefs {
 
     val backgroundPositionStyle = "backgroundPositionStyle"
 
+    val backgroundRepeatStyle = "backgroundRepeatStyle"
+
     val backgroundSizeStyle = "backgroundSizeStyle"
 
     val borderCollapseStyle = "borderCollapseStyle"
 
     val boxSizingStyle = "boxSizingStyle"
 
+    val captionSideStyle = "captionSideStyle"
+
     val clearStyle = "clearStyle"
+
+    val columnFillStyle = "columnFillStyle"
 
     val columnSpanStyle = "columnSpanStyle"
 
@@ -108,6 +120,8 @@ object StyleDefs {
 
     val floatStyle = "floatStyle"
 
+    val fontFamilyStyle = "fontFamilyStyle"
+
     val fontFeatureSettingsStyle = "fontFeatureSettings"
 
     val fontSizeStyle = "fontSizeStyle"
@@ -121,6 +135,8 @@ object StyleDefs {
     val justifyContentStyle = "justifyContentStyle"
 
     val lengthNormalStyle = "lengthNormalStyle"
+
+    val lineHeightStyle = "lineHeightStyle"
 
     val lineAutoStyle = "lineAutoStyle"
 
@@ -136,6 +152,8 @@ object StyleDefs {
 
     val positionStyle = "positionStyle"
 
+    val resizeStyle = "resizeStyle"
+
     val tableLayoutStyle = "tableLayoutStyle"
 
     val textDecorationStyle = "textDecorationStyle"
@@ -145,6 +163,10 @@ object StyleDefs {
     val textTransformStyle = "textTransformStyle"
 
     val textUnderlinePositionStyle = "textUnderlinePositionStyle"
+
+    val timingFunctionStyle = "timingFunctionStyle"
+
+    val transformStyleStyle = "transformStyleStyle"
 
     val userSelectStyle = "userSelectStyle"
 
@@ -202,7 +224,13 @@ object StyleDefs {
 
     val AlignContent = "AlignContent"
 
+    val AnimationDirection = "AnimationDirection"
+
+    val AnimationFillMode = "AnimationFillMode"
+
     val AnimationIterationCount_ = "AnimationIterationCount[_]"
+
+    val AnimationPlayState = "AnimationPlayState"
 
     val BackfaceVisibility = "BackfaceVisibility"
 
@@ -210,13 +238,19 @@ object StyleDefs {
 
     val BackgroundPosition = "BackgroundPosition"
 
+    val BackgroundRepeat = "BackgroundRepeat"
+
     val BackgroundSize = "BackgroundSize"
 
     val BorderCollapse = "BorderCollapse"
 
     val BoxSizing = "BoxSizing"
 
+    val CaptionSide = "CaptionSide"
+
     val Clear = "Clear"
+
+    val ColumnFill = "ColumnFill"
 
     val ColumnSpan_ = "ColumnSpan[_]"
 
@@ -234,11 +268,13 @@ object StyleDefs {
 
     val Float = "Float"
 
+    val FontFamily = "FontFamily"
+
     val FontSize = "FontSize"
 
     val FontStyle = "FontStyle"
 
-    val FontWeight = "FontWeight"
+    val FontWeight_ = "FontWeight[_]"
 
     val Isolation = "Isolation"
 
@@ -256,6 +292,8 @@ object StyleDefs {
 
     val Position = "Position"
 
+    val Resize = "Resize"
+
     val TableLayout = "TableLayout"
 
     val TextDecoration = "TextDecoration"
@@ -265,6 +303,10 @@ object StyleDefs {
     val TextTransform = "TextTransform"
 
     val TextUnderlinePosition = "TextUnderlinePosition"
+
+    val TimingFunction = "TimingFunction"
+
+    val TransformStyle = "TransformStyle"
 
     val UserSelect = "UserSelect"
 
@@ -280,6 +322,8 @@ object StyleDefs {
 
   object valueUnits {
 
+    val Angle = "Angle"
+
     val Time = "Time"
 
     val Color = "Color"
@@ -291,6 +335,8 @@ object StyleDefs {
     val Gradient = "Gradient"
 
     val Calc = "Calc"
+
+    val TimingFunction = "TimingFunction"
   }
 
 }

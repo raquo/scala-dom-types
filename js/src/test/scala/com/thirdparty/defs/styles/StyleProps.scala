@@ -44,6 +44,9 @@ trait StyleProps {
   protected def backgroundPositionStyle(key: String): StyleProp[String] with s.BackgroundPosition =
     new StyleProp[String](key) with s.BackgroundPosition
 
+  protected def backgroundRepeatStyle(key: String): StyleProp[String] with s.BackgroundRepeat =
+    new StyleProp[String](key) with s.BackgroundRepeat
+
   protected def backgroundSizeStyle(key: String): StyleProp[String] with s.BackgroundSize =
     new StyleProp[String](key) with s.BackgroundSize
 
@@ -92,14 +95,26 @@ trait StyleProps {
   protected def timeStyle(key: String): StyleProp[String] with u.Time[DSP] =
     new StyleProp[String](key) with u.Time[DSP]
 
+  protected def timingFunctionStyle(key: String): StyleProp[String] with s.TimingFunction with u.TimingFunction[SSS] =
+    new StyleProp[String](key) with s.TimingFunction with u.TimingFunction[SSS]
+
 
   // -- Unique types --
 
   protected def alignContentStyle(key: String): StyleProp[String] with s.AlignContent =
     new StyleProp[String](key) with s.AlignContent
 
+  protected def animationDirectionStyle(key: String): StyleProp[String] with s.AnimationDirection =
+    new StyleProp[String](key) with s.AnimationDirection
+
+  protected def animationFillModeStyle(key: String): StyleProp[String] with s.AnimationFillMode =
+    new StyleProp[String](key) with s.AnimationFillMode
+
   protected def animationIterationCountStyle(key: String): StyleProp[Double | String] with s.AnimationIterationCount[Double | String] =
     new StyleProp[Double | String](key) with s.AnimationIterationCount[Double | String]
+
+  protected def animationPlayStateStyle(key: String): StyleProp[String] with s.AnimationPlayState =
+    new StyleProp[String](key) with s.AnimationPlayState
 
   protected def backfaceVisibilityStyle(key: String): StyleProp[String] with s.BackfaceVisibility =
     new StyleProp[String](key) with s.BackfaceVisibility
@@ -113,6 +128,9 @@ trait StyleProps {
   protected def boxSizingStyle(key: String): StyleProp[String] with s.BoxSizing =
     new StyleProp[String](key) with s.BoxSizing
 
+  protected def captionSideStyle(key: String): StyleProp[String] with s.CaptionSide =
+    new StyleProp[String](key) with s.CaptionSide
+
   protected def clearStyle(key: String): StyleProp[String] with s.Clear =
     new StyleProp[String](key) with s.Clear
 
@@ -121,6 +139,9 @@ trait StyleProps {
 
   protected def colorUrlNoneStyle(key: String): StyleProp[String] with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP] =
     new StyleProp[String](key) with s.Color with s.None[String] with u.Color[SSS] with u.Url[DSP]
+
+  protected def columnFillStyle(key: String): StyleProp[String] with s.ColumnFill =
+    new StyleProp[String](key) with s.ColumnFill
 
   protected def columnSpanStyle(key: String): StyleProp[Int | String] with s.ColumnSpan[Int | String] =
     new StyleProp[Int | String](key) with s.ColumnSpan[Int | String]
@@ -152,6 +173,9 @@ trait StyleProps {
   protected def floatStyle(key: String): StyleProp[String] with s.Float =
     new StyleProp[String](key) with s.Float
 
+  protected def fontFamilyStyle(key: String): StyleProp[String] with s.FontFamily =
+    new StyleProp[String](key) with s.FontFamily
+
   protected def fontFeatureSettings(key: String): StyleProp[String] with s.FontFeatureSettings =
     new StyleProp[String](key) with s.FontFeatureSettings
 
@@ -161,8 +185,8 @@ trait StyleProps {
   protected def fontStyleStyle(key: String): StyleProp[String] with s.FontStyle =
     new StyleProp[String](key) with s.FontStyle
 
-  protected def fontWeightStyle(key: String): StyleProp[String] with s.FontWeight =
-    new StyleProp[String](key) with s.FontWeight
+  protected def fontWeightStyle(key: String): StyleProp[Int | String] with s.FontWeight[Int | String] =
+    new StyleProp[Int | String](key) with s.FontWeight[Int | String]
 
   protected def isolationStyle(key: String): StyleProp[String] with s.Isolation =
     new StyleProp[String](key) with s.Isolation
@@ -175,6 +199,9 @@ trait StyleProps {
 
   protected def lineAutoStyle(key: String): StyleProp[String] with s.Line with s.Auto[String] =
     new StyleProp[String](key) with s.Line with s.Auto[String]
+
+  protected def lineHeightStyle(key: String): StyleProp[Double | String] with s.Normal[Double | String] with u.Length[DSP] =
+    new StyleProp[Double | String](key) with s.Normal[Double | String] with u.Length[DSP]
 
   protected def listStylePositionStyle(key: String): StyleProp[String] with s.ListStylePosition =
     new StyleProp[String](key) with s.ListStylePosition
@@ -194,6 +221,9 @@ trait StyleProps {
   protected def positionStyle(key: String): StyleProp[String] with s.Position =
     new StyleProp[String](key) with s.Position
 
+  protected def resizeStyle(key: String): StyleProp[String] with s.Resize =
+    new StyleProp[String](key) with s.Resize
+
   protected def tableLayoutStyle(key: String): StyleProp[String] with s.TableLayout =
     new StyleProp[String](key) with s.TableLayout
 
@@ -208,6 +238,9 @@ trait StyleProps {
 
   protected def textUnderlinePositionStyle(key: String): StyleProp[String] with s.TextUnderlinePosition =
     new StyleProp[String](key) with s.TextUnderlinePosition
+
+  protected def transformStyleStyle(key: String): StyleProp[String] with s.TransformStyle =
+    new StyleProp[String](key) with s.TransformStyle
 
   protected def urlNoneStyle(key: String): StyleProp[String] with s.None[String] with s.Normal[String] with u.Url[DSP] =
     new StyleProp[String](key) with s.None[String] with s.Normal[String] with u.Url[DSP]
@@ -284,7 +317,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-direction animation-direction @ MDN]]
     */
-  lazy val animationDirection: StyleProp[String] = stringStyle("animation-direction")
+  lazy val animationDirection: StyleProp[String] with s.AnimationDirection = animationDirectionStyle("animation-direction")
 
 
   /**
@@ -305,7 +338,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-fill-mode animation-fill-mode @ MDN]]
     */
-  lazy val animationFillMode: StyleProp[String] = stringStyle("animation-fill-mode")
+  lazy val animationFillMode: StyleProp[String] with s.AnimationFillMode = animationFillModeStyle("animation-fill-mode")
 
 
   /**
@@ -339,7 +372,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-play-state animation-play-state @ MDN]]
     */
-  lazy val animationPlayState: StyleProp[String] = stringStyle("animation-play-state")
+  lazy val animationPlayState: StyleProp[String] with s.AnimationPlayState = animationPlayStateStyle("animation-play-state")
 
 
   /**
@@ -357,7 +390,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function animation-timing-function @ MDN]]
     */
-  lazy val animationTimingFunction: StyleProp[String] = stringStyle("animation-timing-function")
+  lazy val animationTimingFunction: StyleProp[String] with s.TimingFunction with u.TimingFunction[SSS] = timingFunctionStyle("animation-timing-function")
 
 
   /**
@@ -482,7 +515,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/background-repeat background-repeat @ MDN]]
     */
-  lazy val backgroundRepeat: StyleProp[String] = stringStyle("background-repeat")
+  lazy val backgroundRepeat: StyleProp[String] with s.BackgroundRepeat = backgroundRepeatStyle("background-repeat")
 
 
   /**
@@ -813,7 +846,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/caption-side caption-side @ MDN]]
     */
-  lazy val captionSide: StyleProp[String] = stringStyle("caption-side")
+  lazy val captionSide: StyleProp[String] with s.CaptionSide = captionSideStyle("caption-side")
 
 
   /**
@@ -872,7 +905,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/column-fill column-fill @ MDN]]
     */
-  lazy val columnFill: StyleProp[String] = stringStyle("column-fill")
+  lazy val columnFill: StyleProp[String] with s.ColumnFill = columnFillStyle("column-fill")
 
 
   /**
@@ -1172,7 +1205,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/font-family font-family @ MDN]]
     */
-  lazy val fontFamily: StyleProp[String] = stringStyle("font-family")
+  lazy val fontFamily: StyleProp[String] with s.FontFamily = fontFamilyStyle("font-family")
 
 
   /**
@@ -1235,7 +1268,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/font-weight font-weight @ MDN]]
     */
-  lazy val fontWeight: StyleProp[String] with s.FontWeight = fontWeightStyle("font-weight")
+  lazy val fontWeight: StyleProp[Int | String] with s.FontWeight[Int | String] = fontWeightStyle("font-weight")
 
 
   /**
@@ -1318,7 +1351,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/line-height line-height @ MDN]]
     */
-  lazy val lineHeight: StyleProp[String] with s.Normal[String] with u.Length[DSP] = lengthNormalStyle("line-height")
+  lazy val lineHeight: StyleProp[Double | String] with s.Normal[Double | String] with u.Length[DSP] = lineHeightStyle("line-height")
 
 
   /**
@@ -1440,7 +1473,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/mask-repeat mask-repeat @ MDN]]
     */
-  lazy val maskRepeat: StyleProp[String] = stringStyle("mask-repeat")
+  lazy val maskRepeat: StyleProp[String] with s.BackgroundRepeat = backgroundRepeatStyle("mask-repeat")
 
 
   /**
@@ -1776,7 +1809,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/resize resize @ MDN]]
     */
-  lazy val resize: StyleProp[String] = stringStyle("resize")
+  lazy val resize: StyleProp[String] with s.Resize = resizeStyle("resize")
 
 
   /**
@@ -1970,7 +2003,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style transform-style @ MDN]]
     */
-  lazy val transformStyle: StyleProp[String] = stringStyle("transform-style")
+  lazy val transformStyle: StyleProp[String] with s.TransformStyle = transformStyleStyle("transform-style")
 
 
   /**
@@ -2033,7 +2066,7 @@ trait StyleProps {
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/transition-timing-function transition-timing-function @ MDN]]
     */
-  lazy val transitionTimingFunction: StyleProp[String] = stringStyle("transition-timing-function")
+  lazy val transitionTimingFunction: StyleProp[String] with s.TimingFunction with u.TimingFunction[SSS] = timingFunctionStyle("transition-timing-function")
 
 
   /**
