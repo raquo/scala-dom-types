@@ -321,6 +321,7 @@ Below are the `scalaName`-s of the DOM attributes / props / etc. For the record,
 
 * `content` prop is named `contentCss` to avoid using a common name
 * `quotes` prop is named `quotesCss` to avoid interfering with Scala 3 macro authoring
+* `min()` and `max()` CSS function helpers are named `minOf` and `maxOf`, so that e.g. `width.minOf` (which sets `width: min(...)`) is not confused with the `min-width` CSS prop.
 
 #### Tags
 * Many tag names have a "Tag" suffix, usually to free up good names for end user code, or avoid some conflict, e.g.:
