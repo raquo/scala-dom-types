@@ -2577,6 +2577,68 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "overscrollBehavior",
+      domName = "overscroll-behavior",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.OverscrollBehavior),
+      valueUnits = Nil,
+      implName = implNames.overscrollBehaviorStyle,
+      commentLines = List(
+        "The overscroll-behavior CSS property sets what a browser does when",
+        "reaching the boundary of a scrolling area, e.g. whether scrolling chains",
+        "to the parent page. Shorthand for overscroll-behavior-x and",
+        "overscroll-behavior-y.",
+        "",
+        "Note: in Safari, this has no effect on scroll containers that have no",
+        "scrollable overflow, so it can't reliably prevent scroll chaining from",
+        "e.g. modals whose content fits.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "overscrollBehaviorX",
+      domName = "overscroll-behavior-x",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.OverscrollBehavior),
+      valueUnits = Nil,
+      implName = implNames.overscrollBehaviorStyle,
+      commentLines = List(
+        "The overscroll-behavior-x CSS property sets what a browser does when reaching",
+        "the horizontal boundary of a scrolling area.",
+        "",
+        "Note: in Safari, this has no effect on scroll containers that have no",
+        "scrollable overflow, so it can't reliably prevent scroll chaining from",
+        "e.g. modals whose content fits.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior-x",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "overscrollBehaviorY",
+      domName = "overscroll-behavior-y",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.OverscrollBehavior),
+      valueUnits = Nil,
+      implName = implNames.overscrollBehaviorStyle,
+      commentLines = List(
+        "The overscroll-behavior-y CSS property sets what a browser does when reaching",
+        "the vertical boundary of a scrolling area.",
+        "",
+        "Note: in Safari, this has no effect on scroll containers that have no",
+        "scrollable overflow, so it can't reliably prevent scroll chaining from",
+        "e.g. modals whose content fits.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior-y",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "padding",
       domName = "padding",
       valueType = valueTypes.String,
@@ -2853,25 +2915,6 @@ object StylePropDefs {
     ),
 
     StylePropDef(
-      scalaName = "scrollMarginTop",
-      domName = "scroll-margin-top",
-      valueType = valueTypes.String,
-      valueTraits = Nil,
-      valueUnits = List(valueUnits.Length),
-      implName = implNames.lengthStyle,
-      commentLines = List(
-        "The scroll-margin-top property defines the top margin of the scroll snap",
-        "area that is used for snapping this box to the snapport. The scroll snap",
-        "area is determined by taking the transformed border box, finding its",
-        "rectangular bounding box (axis-aligned in the scroll container's coordinate",
-        "space), then adding the specified outsets.",
-      ),
-      docUrls = List(
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top",
-      ),
-    ),
-
-    StylePropDef(
       scalaName = "rowGap",
       domName = "row-gap",
       valueType = valueTypes.String,
@@ -2884,6 +2927,271 @@ object StylePropDefs {
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/row-gap",
         "https://css-tricks.com/snippets/css/a-guide-to-flexbox/#aa-gap-row-gap-column-gap",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollBehavior",
+      domName = "scroll-behavior",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollBehavior),
+      valueUnits = Nil,
+      implName = implNames.scrollBehaviorStyle,
+      commentLines = List(
+        "The scroll-behavior CSS property sets the behavior for a scrolling box",
+        "when scrolling is triggered by navigation or CSSOM scrolling APIs.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollMargin",
+      domName = "scroll-margin",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The scroll-margin CSS property is a shorthand that sets the scroll margin on all",
+        "sides at once.",
+        "",
+        "Scroll margin is an outset of the scroll snap area, used when snapping this",
+        "box into view, or scrolling it into view, e.g. with an anchor link.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollMarginTop",
+      domName = "scroll-margin-top",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The scroll-margin-top CSS property sets the scroll margin on the top",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollMarginRight",
+      domName = "scroll-margin-right",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The scroll-margin-right CSS property sets the scroll margin on the right",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-right",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollMarginBottom",
+      domName = "scroll-margin-bottom",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The scroll-margin-bottom CSS property sets the scroll margin on the bottom",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-bottom",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollMarginLeft",
+      domName = "scroll-margin-left",
+      valueType = valueTypes.String,
+      valueTraits = Nil,
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthStyle,
+      commentLines = List(
+        "The scroll-margin-left CSS property sets the scroll margin on the left",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-left",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollPadding",
+      domName = "scroll-padding",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The scroll-padding CSS property is a shorthand that sets the scroll padding on all",
+        "sides at once.",
+        "",
+        "Scroll padding is an inset of the scroll container's snapport, e.g. to keep",
+        "content from snapping or scrolling under a sticky header.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollPaddingTop",
+      domName = "scroll-padding-top",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The scroll-padding-top CSS property sets the scroll padding on the top",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-top",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollPaddingRight",
+      domName = "scroll-padding-right",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The scroll-padding-right CSS property sets the scroll padding on the right",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-right",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollPaddingBottom",
+      domName = "scroll-padding-bottom",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The scroll-padding-bottom CSS property sets the scroll padding on the bottom",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-bottom",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollPaddingLeft",
+      domName = "scroll-padding-left",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.Length),
+      implName = implNames.lengthAutoStyle,
+      commentLines = List(
+        "The scroll-padding-left CSS property sets the scroll padding on the left",
+        "side.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-left",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollSnapAlign",
+      domName = "scroll-snap-align",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollSnapAlign),
+      valueUnits = Nil,
+      implName = implNames.scrollSnapAlignStyle,
+      commentLines = List(
+        "The scroll-snap-align CSS property specifies the box's snap position as an",
+        "alignment of its snap area within its snap container's snapport.",
+        "",
+        "Accepts one or two (block and inline axis) keywords, e.g. \"start center\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-align",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollSnapStop",
+      domName = "scroll-snap-stop",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollSnapStop),
+      valueUnits = Nil,
+      implName = implNames.scrollSnapStopStyle,
+      commentLines = List(
+        "The scroll-snap-stop CSS property defines whether or not the scroll",
+        "container is allowed to \"pass over\" possible snap positions.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-stop",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollSnapType",
+      domName = "scroll-snap-type",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollSnapType),
+      valueUnits = Nil,
+      implName = implNames.scrollSnapTypeStyle,
+      commentLines = List(
+        "The scroll-snap-type CSS property is set on a scroll container, and sets",
+        "how strictly snap points are enforced, and on which axis.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollbarGutter",
+      domName = "scrollbar-gutter",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollbarGutter),
+      valueUnits = Nil,
+      implName = implNames.scrollbarGutterStyle,
+      commentLines = List(
+        "The scrollbar-gutter CSS property allows authors to reserve space for the",
+        "scrollbar, preventing unwanted layout changes as the content grows while",
+        "also avoiding unnecessary visuals when scrolling isn't needed.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "scrollbarWidth",
+      domName = "scrollbar-width",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.ScrollbarWidth),
+      valueUnits = Nil,
+      implName = implNames.scrollbarWidthStyle,
+      commentLines = List(
+        "The scrollbar-width CSS property sets the maximum thickness of an element's",
+        "scrollbars when they are shown.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width",
       ),
     ),
 

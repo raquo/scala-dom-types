@@ -154,11 +154,25 @@ object StyleDefs {
 
     val overflowWrapStyle = "overflowWrapStyle"
 
+    val overscrollBehaviorStyle = "overscrollBehaviorStyle"
+
     val pointerEventsStyle = "pointerEventsStyle"
 
     val positionStyle = "positionStyle"
 
     val resizeStyle = "resizeStyle"
+
+    val scrollBehaviorStyle = "scrollBehaviorStyle"
+
+    val scrollSnapAlignStyle = "scrollSnapAlignStyle"
+
+    val scrollSnapStopStyle = "scrollSnapStopStyle"
+
+    val scrollSnapTypeStyle = "scrollSnapTypeStyle"
+
+    val scrollbarGutterStyle = "scrollbarGutterStyle"
+
+    val scrollbarWidthStyle = "scrollbarWidthStyle"
 
     val tableLayoutStyle = "tableLayoutStyle"
 
@@ -300,11 +314,25 @@ object StyleDefs {
 
     val OverflowWrap = "OverflowWrap"
 
+    val OverscrollBehavior = "OverscrollBehavior"
+
     val PointerEvents = "PointerEvents"
 
     val Position = "Position"
 
     val Resize = "Resize"
+
+    val ScrollBehavior = "ScrollBehavior"
+
+    val ScrollSnapAlign = "ScrollSnapAlign"
+
+    val ScrollSnapStop = "ScrollSnapStop"
+
+    val ScrollSnapType = "ScrollSnapType"
+
+    val ScrollbarGutter = "ScrollbarGutter"
+
+    val ScrollbarWidth = "ScrollbarWidth"
 
     val TableLayout = "TableLayout"
 

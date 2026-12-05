@@ -2652,6 +2652,24 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.OverscrollBehavior,
+      extendsTraits = List(valueTraits.Auto_, valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "contain",
+          domName = "contain",
+          commentLines = List(
+            "Scrolling past the boundary does not propagate to ancestor scroll",
+            "containers (no scroll chaining), but local effects like the bounce",
+            "effect are kept. `none` also prevents those local effects.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.PointerEvents,
       extendsTraits = List(valueTraits.None_, valueTraits.Auto_),
       extendsUnits = Nil,
@@ -2900,6 +2918,210 @@ object StyleTraitDefs {
           docUrls = Nil,
         ),
 
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollBehavior,
+      extendsTraits = List(valueTraits.Auto_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "smooth",
+          domName = "smooth",
+          commentLines = List(
+            "Scroll smoothly, using a user agent defined timing function and duration.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollSnapAlign,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "start",
+          domName = "start",
+          commentLines = List(
+            "Snap the start of this box to the start of the scroll container's snapport.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "end",
+          domName = "end",
+          commentLines = List(
+            "Snap the end of this box to the end of the scroll container's snapport.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "center",
+          domName = "center",
+          commentLines = List(
+            "Snap the center of this box to the center of the scroll container's snapport.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollSnapStop,
+      extendsTraits = List(valueTraits.Normal_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "always",
+          domName = "always",
+          commentLines = List(
+            "Do not scroll past this element's snap position, even with a fast swipe.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollSnapType,
+      extendsTraits = List(valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "x",
+          domName = "x",
+          commentLines = List(
+            "Snap to snap points on the horizontal axis, if the scroll ends close to one.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "y",
+          domName = "y",
+          commentLines = List(
+            "Snap to snap points on the vertical axis, if the scroll ends close to one.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "block",
+          domName = "block",
+          commentLines = List(
+            "Snap to snap points on the block axis, if the scroll ends close to one.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "inline",
+          domName = "inline",
+          commentLines = List(
+            "Snap to snap points on the inline axis, if the scroll ends close to one.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "both",
+          domName = "both",
+          commentLines = List(
+            "Snap to snap points on both axes, if the scroll ends close to one.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "xMandatory",
+          domName = "x mandatory",
+          commentLines = List(
+            "Always snap to a snap point on the horizontal axis when the scroll ends.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "yMandatory",
+          domName = "y mandatory",
+          commentLines = List(
+            "Always snap to a snap point on the vertical axis when the scroll ends.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "blockMandatory",
+          domName = "block mandatory",
+          commentLines = List(
+            "Always snap to a snap point on the block axis when the scroll ends.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "inlineMandatory",
+          domName = "inline mandatory",
+          commentLines = List(
+            "Always snap to a snap point on the inline axis when the scroll ends.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "bothMandatory",
+          domName = "both mandatory",
+          commentLines = List(
+            "Always snap to a snap point on both axes when the scroll ends.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollbarGutter,
+      extendsTraits = List(valueTraits.Auto_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "stable",
+          domName = "stable",
+          commentLines = List(
+            "Always reserve space for the scrollbar, even if the content does not overflow.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "stableBothEdges",
+          domName = "stable both-edges",
+          commentLines = List(
+            "Like stable, but reserve the same amount of space on the opposite edge too.",
+          ),
+          docUrls = Nil,
+        ),
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ScrollbarWidth,
+      extendsTraits = List(valueTraits.Auto_, valueTraits.None_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "thin",
+          domName = "thin",
+          commentLines = List(
+            "A thinner scrollbar than the platform's default, if available.",
+          ),
+          docUrls = Nil,
+        ),
       ),
     ),
 

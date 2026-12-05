@@ -86,6 +86,9 @@ trait StyleProps {
   protected def overflowStyle(key: String): StyleProp[String] with s.Overflow =
     new StyleProp[String](key) with s.Overflow
 
+  protected def overscrollBehaviorStyle(key: String): StyleProp[String] with s.OverscrollBehavior =
+    new StyleProp[String](key) with s.OverscrollBehavior
+
   protected def paddingBoxSizingStyle(key: String): StyleProp[String] with s.PaddingBoxSizing =
     new StyleProp[String](key) with s.PaddingBoxSizing
 
@@ -232,6 +235,24 @@ trait StyleProps {
 
   protected def resizeStyle(key: String): StyleProp[String] with s.Resize =
     new StyleProp[String](key) with s.Resize
+
+  protected def scrollBehaviorStyle(key: String): StyleProp[String] with s.ScrollBehavior =
+    new StyleProp[String](key) with s.ScrollBehavior
+
+  protected def scrollSnapAlignStyle(key: String): StyleProp[String] with s.ScrollSnapAlign =
+    new StyleProp[String](key) with s.ScrollSnapAlign
+
+  protected def scrollSnapStopStyle(key: String): StyleProp[String] with s.ScrollSnapStop =
+    new StyleProp[String](key) with s.ScrollSnapStop
+
+  protected def scrollSnapTypeStyle(key: String): StyleProp[String] with s.ScrollSnapType =
+    new StyleProp[String](key) with s.ScrollSnapType
+
+  protected def scrollbarGutterStyle(key: String): StyleProp[String] with s.ScrollbarGutter =
+    new StyleProp[String](key) with s.ScrollbarGutter
+
+  protected def scrollbarWidthStyle(key: String): StyleProp[String] with s.ScrollbarWidth =
+    new StyleProp[String](key) with s.ScrollbarWidth
 
   protected def tableLayoutStyle(key: String): StyleProp[String] with s.TableLayout =
     new StyleProp[String](key) with s.TableLayout
@@ -1841,6 +1862,47 @@ trait StyleProps {
 
 
   /**
+    * The overscroll-behavior CSS property sets what a browser does when
+    * reaching the boundary of a scrolling area, e.g. whether scrolling chains
+    * to the parent page. Shorthand for overscroll-behavior-x and
+    * overscroll-behavior-y.
+    *
+    * Note: in Safari, this has no effect on scroll containers that have no
+    * scrollable overflow, so it can't reliably prevent scroll chaining from
+    * e.g. modals whose content fits.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior overscroll-behavior @ MDN]]
+    */
+  lazy val overscrollBehavior: StyleProp[String] with s.OverscrollBehavior = overscrollBehaviorStyle("overscroll-behavior")
+
+
+  /**
+    * The overscroll-behavior-x CSS property sets what a browser does when reaching
+    * the horizontal boundary of a scrolling area.
+    *
+    * Note: in Safari, this has no effect on scroll containers that have no
+    * scrollable overflow, so it can't reliably prevent scroll chaining from
+    * e.g. modals whose content fits.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior-x overscroll-behavior-x @ MDN]]
+    */
+  lazy val overscrollBehaviorX: StyleProp[String] with s.OverscrollBehavior = overscrollBehaviorStyle("overscroll-behavior-x")
+
+
+  /**
+    * The overscroll-behavior-y CSS property sets what a browser does when reaching
+    * the vertical boundary of a scrolling area.
+    *
+    * Note: in Safari, this has no effect on scroll containers that have no
+    * scrollable overflow, so it can't reliably prevent scroll chaining from
+    * e.g. modals whose content fits.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior-y overscroll-behavior-y @ MDN]]
+    */
+  lazy val overscrollBehaviorY: StyleProp[String] with s.OverscrollBehavior = overscrollBehaviorStyle("overscroll-behavior-y")
+
+
+  /**
     * The padding CSS property sets the required padding space on all sides of an
     * element. The padding area is the space between the content of the element
     * and its border. Negative values are not allowed.
@@ -2012,11 +2074,38 @@ trait StyleProps {
 
 
   /**
-    * The scroll-margin-top property defines the top margin of the scroll snap
-    * area that is used for snapping this box to the snapport. The scroll snap
-    * area is determined by taking the transformed border box, finding its
-    * rectangular bounding box (axis-aligned in the scroll container's coordinate
-    * space), then adding the specified outsets.
+    * The row-gap CSS property sets the size of the gap (gutter) between an element's rows.
+    *
+    *  - [[https://developer.mozilla.org/en-US/docs/Web/CSS/row-gap row-gap @ MDN]]
+    *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/#aa-gap-row-gap-column-gap Guide to Flexbox @ CSS-Tricks]]
+    */
+  lazy val rowGap: StyleProp[String] with s.Normal[String] with u.Length[DSP] = lengthNormalStyle("row-gap")
+
+
+  /**
+    * The scroll-behavior CSS property sets the behavior for a scrolling box
+    * when scrolling is triggered by navigation or CSSOM scrolling APIs.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior scroll-behavior @ MDN]]
+    */
+  lazy val scrollBehavior: StyleProp[String] with s.ScrollBehavior = scrollBehaviorStyle("scroll-behavior")
+
+
+  /**
+    * The scroll-margin CSS property is a shorthand that sets the scroll margin on all
+    * sides at once.
+    *
+    * Scroll margin is an outset of the scroll snap area, used when snapping this
+    * box into view, or scrolling it into view, e.g. with an anchor link.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin scroll-margin @ MDN]]
+    */
+  lazy val scrollMargin: StyleProp[String] with u.Length[DSP] = lengthStyle("scroll-margin")
+
+
+  /**
+    * The scroll-margin-top CSS property sets the scroll margin on the top
+    * side.
     *
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-top scroll-margin-top @ MDN]]
     */
@@ -2024,12 +2113,126 @@ trait StyleProps {
 
 
   /**
-    * The row-gap CSS property sets the size of the gap (gutter) between an element's rows.
+    * The scroll-margin-right CSS property sets the scroll margin on the right
+    * side.
     *
-    *  - [[https://developer.mozilla.org/en-US/docs/Web/CSS/row-gap row-gap @ MDN]]
-    *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/#aa-gap-row-gap-column-gap Guide to Flexbox @ CSS-Tricks]]
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-right scroll-margin-right @ MDN]]
     */
-  lazy val rowGap: StyleProp[String] with s.Normal[String] with u.Length[DSP] = lengthNormalStyle("row-gap")
+  lazy val scrollMarginRight: StyleProp[String] with u.Length[DSP] = lengthStyle("scroll-margin-right")
+
+
+  /**
+    * The scroll-margin-bottom CSS property sets the scroll margin on the bottom
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-bottom scroll-margin-bottom @ MDN]]
+    */
+  lazy val scrollMarginBottom: StyleProp[String] with u.Length[DSP] = lengthStyle("scroll-margin-bottom")
+
+
+  /**
+    * The scroll-margin-left CSS property sets the scroll margin on the left
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-margin-left scroll-margin-left @ MDN]]
+    */
+  lazy val scrollMarginLeft: StyleProp[String] with u.Length[DSP] = lengthStyle("scroll-margin-left")
+
+
+  /**
+    * The scroll-padding CSS property is a shorthand that sets the scroll padding on all
+    * sides at once.
+    *
+    * Scroll padding is an inset of the scroll container's snapport, e.g. to keep
+    * content from snapping or scrolling under a sticky header.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding scroll-padding @ MDN]]
+    */
+  lazy val scrollPadding: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("scroll-padding")
+
+
+  /**
+    * The scroll-padding-top CSS property sets the scroll padding on the top
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-top scroll-padding-top @ MDN]]
+    */
+  lazy val scrollPaddingTop: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("scroll-padding-top")
+
+
+  /**
+    * The scroll-padding-right CSS property sets the scroll padding on the right
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-right scroll-padding-right @ MDN]]
+    */
+  lazy val scrollPaddingRight: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("scroll-padding-right")
+
+
+  /**
+    * The scroll-padding-bottom CSS property sets the scroll padding on the bottom
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-bottom scroll-padding-bottom @ MDN]]
+    */
+  lazy val scrollPaddingBottom: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("scroll-padding-bottom")
+
+
+  /**
+    * The scroll-padding-left CSS property sets the scroll padding on the left
+    * side.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding-left scroll-padding-left @ MDN]]
+    */
+  lazy val scrollPaddingLeft: StyleProp[String] with s.Auto[String] with u.Length[DSP] = lengthAutoStyle("scroll-padding-left")
+
+
+  /**
+    * The scroll-snap-align CSS property specifies the box's snap position as an
+    * alignment of its snap area within its snap container's snapport.
+    *
+    * Accepts one or two (block and inline axis) keywords, e.g. "start center".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-align scroll-snap-align @ MDN]]
+    */
+  lazy val scrollSnapAlign: StyleProp[String] with s.ScrollSnapAlign = scrollSnapAlignStyle("scroll-snap-align")
+
+
+  /**
+    * The scroll-snap-stop CSS property defines whether or not the scroll
+    * container is allowed to "pass over" possible snap positions.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-stop scroll-snap-stop @ MDN]]
+    */
+  lazy val scrollSnapStop: StyleProp[String] with s.ScrollSnapStop = scrollSnapStopStyle("scroll-snap-stop")
+
+
+  /**
+    * The scroll-snap-type CSS property is set on a scroll container, and sets
+    * how strictly snap points are enforced, and on which axis.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type scroll-snap-type @ MDN]]
+    */
+  lazy val scrollSnapType: StyleProp[String] with s.ScrollSnapType = scrollSnapTypeStyle("scroll-snap-type")
+
+
+  /**
+    * The scrollbar-gutter CSS property allows authors to reserve space for the
+    * scrollbar, preventing unwanted layout changes as the content grows while
+    * also avoiding unnecessary visuals when scrolling isn't needed.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-gutter scrollbar-gutter @ MDN]]
+    */
+  lazy val scrollbarGutter: StyleProp[String] with s.ScrollbarGutter = scrollbarGutterStyle("scrollbar-gutter")
+
+
+  /**
+    * The scrollbar-width CSS property sets the maximum thickness of an element's
+    * scrollbars when they are shown.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/scrollbar-width scrollbar-width @ MDN]]
+    */
+  lazy val scrollbarWidth: StyleProp[String] with s.ScrollbarWidth = scrollbarWidthStyle("scrollbar-width")
 
 
   /**
