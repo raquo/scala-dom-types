@@ -38,6 +38,9 @@ trait StyleProps {
 
   // -- Shared types --
 
+  protected def alignContentStyle(key: String): StyleProp[String] with s.AlignContent =
+    new StyleProp[String](key) with s.AlignContent
+
   protected def autoStyle[V](key: String): StyleProp[V] with s.Auto[V] =
     new StyleProp[V](key) with s.Auto[V]
 
@@ -58,6 +61,21 @@ trait StyleProps {
 
   protected def colorStyle(key: String): StyleProp[String] with s.Color with u.Color[SSS] =
     new StyleProp[String](key) with s.Color with u.Color[SSS]
+
+  protected def flexPositionAutoStyle(key: String): StyleProp[String] with s.FlexPosition with s.Auto[String] =
+    new StyleProp[String](key) with s.FlexPosition with s.Auto[String]
+
+  protected def flexPositionStyle(key: String): StyleProp[String] with s.FlexPosition =
+    new StyleProp[String](key) with s.FlexPosition
+
+  protected def gridLineStyle(key: String): StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] =
+    new StyleProp[Int | String](key) with s.Auto[Int | String] with u.GridLine[DSP]
+
+  protected def gridTemplateStyle(key: String): StyleProp[String] with s.GridTemplate =
+    new StyleProp[String](key) with s.GridTemplate
+
+  protected def gridTrackSizeStyle(key: String): StyleProp[String] with s.GridTrackSize =
+    new StyleProp[String](key) with s.GridTrackSize
 
   protected def imageNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Url[DSP] with u.Gradient[DSP] =
     new StyleProp[String](key) with s.None[String] with u.Url[DSP] with u.Gradient[DSP]
@@ -109,9 +127,6 @@ trait StyleProps {
 
 
   // -- Unique types --
-
-  protected def alignContentStyle(key: String): StyleProp[String] with s.AlignContent =
-    new StyleProp[String](key) with s.AlignContent
 
   protected def animationDirectionStyle(key: String): StyleProp[String] with s.AnimationDirection =
     new StyleProp[String](key) with s.AnimationDirection
@@ -170,12 +185,6 @@ trait StyleProps {
   protected def flexDirectionStyle(key: String): StyleProp[String] with s.FlexDirection =
     new StyleProp[String](key) with s.FlexDirection
 
-  protected def flexPositionAutoStyle(key: String): StyleProp[String] with s.FlexPosition with s.Auto[String] =
-    new StyleProp[String](key) with s.FlexPosition with s.Auto[String]
-
-  protected def flexPositionStyle(key: String): StyleProp[String] with s.FlexPosition =
-    new StyleProp[String](key) with s.FlexPosition
-
   protected def flexWrapStyle(key: String): StyleProp[String] with s.FlexWrap =
     new StyleProp[String](key) with s.FlexWrap
 
@@ -197,11 +206,20 @@ trait StyleProps {
   protected def fontWeightStyle(key: String): StyleProp[Int | String] with s.FontWeight[Int | String] =
     new StyleProp[Int | String](key) with s.FontWeight[Int | String]
 
+  protected def gridAutoFlowStyle(key: String): StyleProp[String] with s.GridAutoFlow =
+    new StyleProp[String](key) with s.GridAutoFlow
+
   protected def isolationStyle(key: String): StyleProp[String] with s.Isolation =
     new StyleProp[String](key) with s.Isolation
 
   protected def justifyContentStyle(key: String): StyleProp[String] with s.JustifyContent =
     new StyleProp[String](key) with s.JustifyContent
+
+  protected def justifyItemsStyle(key: String): StyleProp[String] with s.JustifyItems =
+    new StyleProp[String](key) with s.JustifyItems
+
+  protected def justifySelfAutoStyle(key: String): StyleProp[String] with s.JustifySelf with s.Auto[String] =
+    new StyleProp[String](key) with s.JustifySelf with s.Auto[String]
 
   protected def lengthNoneStyle(key: String): StyleProp[String] with s.None[String] with u.Length[DSP] =
     new StyleProp[String](key) with s.None[String] with u.Length[DSP]
@@ -1376,6 +1394,153 @@ trait StyleProps {
 
 
   /**
+    * The grid CSS shorthand property sets all of the explicit and implicit grid
+    * properties in one declaration: grid-template-rows, grid-template-columns,
+    * grid-template-areas, grid-auto-rows, grid-auto-columns and grid-auto-flow.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid grid @ MDN]]
+    */
+  lazy val grid: StyleProp[String] with s.None[String] = noneStyle("grid")
+
+
+  /**
+    * The grid-area CSS shorthand property sets a grid item's position and size: either
+    * the name of an area from grid-template-areas, e.g. "main", or up to four grid lines:
+    * "row-start / column-start / row-end / column-end".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-area grid-area @ MDN]]
+    */
+  lazy val gridArea: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-area")
+
+
+  /**
+    * The grid-auto-columns CSS property sets the size of implicitly created grid
+    * columns, i.e. those not defined by grid-template-columns. Accepts one or more
+    * track sizes, e.g. "100px" or "minmax(100px, auto)".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-columns grid-auto-columns @ MDN]]
+    */
+  lazy val gridAutoColumns: StyleProp[String] with s.GridTrackSize = gridTrackSizeStyle("grid-auto-columns")
+
+
+  /**
+    * The grid-auto-flow CSS property sets how grid items that aren't explicitly placed
+    * flow into the grid: row by row or column by column, and whether to fill earlier
+    * holes in the grid with later items.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-flow grid-auto-flow @ MDN]]
+    */
+  lazy val gridAutoFlow: StyleProp[String] with s.GridAutoFlow = gridAutoFlowStyle("grid-auto-flow")
+
+
+  /**
+    * The grid-auto-rows CSS property sets the size of implicitly created grid rows,
+    * i.e. those not defined by grid-template-rows. Accepts one or more track sizes,
+    * e.g. "100px" or "minmax(100px, auto)".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-rows grid-auto-rows @ MDN]]
+    */
+  lazy val gridAutoRows: StyleProp[String] with s.GridTrackSize = gridTrackSizeStyle("grid-auto-rows")
+
+
+  /**
+    * The grid-column CSS shorthand property sets a grid item's start and end column
+    * lines, e.g. 2, "1 / 3", "span 2", or "1 / -1" to span all columns.
+    *
+    * Shorthand for grid-column-start and grid-column-end.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column grid-column @ MDN]]
+    */
+  lazy val gridColumn: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-column")
+
+
+  /**
+    * The grid-column-end CSS property sets the column line where a grid item ends,
+    * e.g. 3, -1 for the last line, or "span 2".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-end grid-column-end @ MDN]]
+    */
+  lazy val gridColumnEnd: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-column-end")
+
+
+  /**
+    * The grid-column-start CSS property sets the column line where a grid item starts,
+    * e.g. 2, -2 for the second to last line, or "span 2".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-start grid-column-start @ MDN]]
+    */
+  lazy val gridColumnStart: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-column-start")
+
+
+  /**
+    * The grid-row CSS shorthand property sets a grid item's start and end row lines,
+    * e.g. 2, "1 / 3", "span 2", or "1 / -1" to span all rows.
+    *
+    * Shorthand for grid-row-start and grid-row-end.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row grid-row @ MDN]]
+    */
+  lazy val gridRow: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-row")
+
+
+  /**
+    * The grid-row-end CSS property sets the row line where a grid item ends,
+    * e.g. 3, -1 for the last line, or "span 2".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-end grid-row-end @ MDN]]
+    */
+  lazy val gridRowEnd: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-row-end")
+
+
+  /**
+    * The grid-row-start CSS property sets the row line where a grid item starts,
+    * e.g. 2, -2 for the second to last line, or "span 2".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-start grid-row-start @ MDN]]
+    */
+  lazy val gridRowStart: StyleProp[Int | String] with s.Auto[Int | String] with u.GridLine[DSP] = gridLineStyle("grid-row-start")
+
+
+  /**
+    * The grid-template CSS shorthand property sets grid-template-rows,
+    * grid-template-columns and grid-template-areas, e.g. "auto 1fr / 200px 1fr"
+    * for rows, then columns.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template grid-template @ MDN]]
+    */
+  lazy val gridTemplate: StyleProp[String] with s.None[String] = noneStyle("grid-template")
+
+
+  /**
+    * The grid-template-areas CSS property names areas of the grid, so that grid items
+    * can be placed into them with grid-area. The value is one quoted string per row,
+    * with one name per column, e.g. `"head head" "nav main"`. `.` marks an empty
+    * cell. In Scala, a multi-line string with one row per line is easiest to read.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas grid-template-areas @ MDN]]
+    */
+  lazy val gridTemplateAreas: StyleProp[String] with s.None[String] = noneStyle("grid-template-areas")
+
+
+  /**
+    * The grid-template-columns CSS property defines the columns of a grid, as a list
+    * of track sizes, e.g. "200px 1fr" or "repeat(auto-fill, minmax(10rem, 1fr))".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns grid-template-columns @ MDN]]
+    */
+  lazy val gridTemplateColumns: StyleProp[String] with s.GridTemplate = gridTemplateStyle("grid-template-columns")
+
+
+  /**
+    * The grid-template-rows CSS property defines the rows of a grid, as a list of
+    * track sizes, e.g. "auto 1fr auto" or "repeat(3, 100px)".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows grid-template-rows @ MDN]]
+    */
+  lazy val gridTemplateRows: StyleProp[String] with s.GridTemplate = gridTemplateStyle("grid-template-rows")
+
+
+  /**
     * The height CSS property specifies the height of the content area of an
     * element. The content area is inside the padding, border, and margin of the
     * element.
@@ -1476,6 +1641,26 @@ trait StyleProps {
     *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/ Guide to Flexbox @ CSS-Tricks]]
     */
   lazy val justifyContent: StyleProp[String] with s.JustifyContent = justifyContentStyle("justify-content")
+
+
+  /**
+    * The CSS justify-items property sets the default justify-self for all of the
+    * element's items, aligning each item inside its alignment container, e.g. its
+    * grid area, along the inline (row) axis. It has no effect in flex layout.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/justify-items justify-items @ MDN]]
+    */
+  lazy val justifyItems: StyleProp[String] with s.JustifyItems = justifyItemsStyle("justify-items")
+
+
+  /**
+    * The CSS justify-self property sets how an item is aligned inside its alignment
+    * container, e.g. its grid area, along the inline (row) axis, overriding the
+    * parent's justify-items. It has no effect on flex items.
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/justify-self justify-self @ MDN]]
+    */
+  lazy val justifySelf: StyleProp[String] with s.JustifySelf with s.Auto[String] = justifySelfAutoStyle("justify-self")
 
 
   /**
@@ -2022,6 +2207,36 @@ trait StyleProps {
     * [[https://developer.mozilla.org/en-US/docs/Web/CSS/perspective-origin perspective-origin @ MDN]]
     */
   lazy val perspectiveOrigin: StyleProp[String] with s.BackgroundPosition = backgroundPositionStyle("perspective-origin")
+
+
+  /**
+    * The place-content CSS shorthand property sets align-content and justify-content.
+    * One value sets both, two values are align-content, then justify-content,
+    * e.g. "center space-between".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/place-content place-content @ MDN]]
+    */
+  lazy val placeContent: StyleProp[String] with s.AlignContent = alignContentStyle("place-content")
+
+
+  /**
+    * The place-items CSS shorthand property sets align-items and justify-items.
+    * One value sets both, two values are align-items, then justify-items,
+    * e.g. "center start".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/place-items place-items @ MDN]]
+    */
+  lazy val placeItems: StyleProp[String] with s.FlexPosition = flexPositionStyle("place-items")
+
+
+  /**
+    * The place-self CSS shorthand property sets align-self and justify-self.
+    * One value sets both, two values are align-self, then justify-self,
+    * e.g. "center start".
+    *
+    * [[https://developer.mozilla.org/en-US/docs/Web/CSS/place-self place-self @ MDN]]
+    */
+  lazy val placeSelf: StyleProp[String] with s.FlexPosition with s.Auto[String] = flexPositionAutoStyle("place-self")
 
 
   /**

@@ -5,7 +5,7 @@ import com.thirdparty.defs.complex.{ComplexHtmlKeys, ComplexSvgKeys}
 import com.thirdparty.defs.eventProps.{DocumentEventProps, GlobalEventProps, WindowEventProps}
 import com.thirdparty.defs.props.Props
 import com.thirdparty.defs.styles.StyleProps
-import com.thirdparty.defs.styles.units.{Angle, Calc, Color, Gradient, Length, Time, TimingFunction, Url}
+import com.thirdparty.defs.styles.units.{Angle, Calc, Color, Gradient, GridLine, GridTrackList, Length, Time, TimingFunction, Url}
 import com.thirdparty.defs.tags.{HtmlTags, MathMlTags, SvgTags}
 import com.thirdparty.keys.{DerivedStyleBuilder, DerivedStyleProp, StyleBuilder, StyleProp}
 import com.thirdparty.setters.StyleSetter
@@ -90,6 +90,8 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
   with Url[StyleEncoder]
   with Gradient[StyleEncoder]
   with Length[StyleEncoder]
+  with GridTrackList[StyleEncoder]
+  with GridLine[StyleEncoder]
   with Time[StyleEncoder]
   with Angle[StyleEncoder]
   with TimingFunction[String]
@@ -218,6 +220,17 @@ class CompileSpec extends AnyFunSpec with Matchers { self =>
     assert(style.steps(4) == "steps(4)")
 
     assert(style.deg(45) == "45deg") // Angle unit
+
+    // Grid track helpers
+    assert((html.gridTemplateColumns.repeat := "auto-fill, minmax(10rem, 1fr)").value == "repeat(auto-fill, minmax(10rem, 1fr))")
+    assert(html.gridTemplateColumns.subgrid.value == "subgrid")
+    assert((html.gridAutoRows.fr := 1).value == "1fr") // Keyword trait that extends GridTrack
+    assert(style.fr(1) == "1fr")
+
+    // Int prop with a generic keyword trait and a unit
+    val s7: StyleSetter[Int | String, Int | String] = html.gridColumnStart := -1
+    assert(html.gridColumn.auto.value == "auto")
+    assert((html.gridColumn.span := 2).value == "span 2")
 
     html.background.url: DerivedStyleProp[String]
     (html.background.url := "https://laminar.dev").value == """url("https://laminar.dev")"""

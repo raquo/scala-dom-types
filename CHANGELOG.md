@@ -17,6 +17,10 @@ As an end user, the only breaking chages you care about in this log are renaming
 * New: `order` CSS prop (named `orderCss`)
 * New: Scroll-related CSS props: `scroll-behavior`, `scroll-margin-*` and `scroll-padding-*`, `scroll-snap-align` / `-stop` / `-type`, `overscroll-behavior` (incl. `-x` / `-y`), `scrollbar-gutter` and `scrollbar-width`
 * New: `paint-order` CSS prop
+* New: CSS grid props: `grid`, `grid-template` (incl. `-columns`, `-rows`, `-areas`), `grid-auto-columns` / `-rows` / `-flow`, `grid-area`, and `grid-column` / `grid-row` (incl. `-start` / `-end`)
+  * **API:** Consuming UI libraries should implement new style unit traits: `GridTrack`, `GridTrackList` and `GridLine` to get `fr`, `minmax`, `fitContent`, `repeat`, and `span`
+* New: `justify-items` (incl. `legacy` keywords), `justify-self`, `place-content`, `place-items` and `place-self` CSS props
+* **Fix: Remove invalid keywords from `align-content` and `justify-content`**: `selfStart` / `selfEnd` from both, `lastBaseline` from `align-content` (browsers don't support it there), and `baseline` / `firstBaseline` / `lastBaseline` from `justify-content`. Their shared keywords are now in the new `ContentAlignment` trait instead of `FlexPosition`.
 * **New: Keyword traits for many more CSS props**, e.g. `background-position`, `background-repeat`, `animation-*`, `font-family`, `resize`, `isolation`, `caption-side`, `column-fill`, `transform-style`, and border widths and styles. Some props also get `none` / `normal` / `auto` keywords, and new keywords like `position: sticky` and `column-span: all`.
   * Some library-internal `implName`-s are renamed or replaced, e.g. `lineStyle` → `borderLineStyle`, `textDecorationStyle` → `textDecorationLineStyle`, `minLengthStyle` / `maxLengthStyle` → `minMaxLength*Style`
 * **API: More precise value types for some CSS props**, e.g. `fontWeight` (allows `Int` now) and `lineHeight` (allows unitless `Double` now)

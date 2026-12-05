@@ -1770,6 +1770,258 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "grid",
+      domName = "grid",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.None_),
+      valueUnits = Nil,
+      implName = implNames.noneStyle_,
+      commentLines = List(
+        "The grid CSS shorthand property sets all of the explicit and implicit grid",
+        "properties in one declaration: grid-template-rows, grid-template-columns,",
+        "grid-template-areas, grid-auto-rows, grid-auto-columns and grid-auto-flow.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridArea",
+      domName = "grid-area",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-area CSS shorthand property sets a grid item's position and size: either",
+        "the name of an area from grid-template-areas, e.g. \"main\", or up to four grid lines:",
+        "\"row-start / column-start / row-end / column-end\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-area",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridAutoColumns",
+      domName = "grid-auto-columns",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.GridTrackSize),
+      valueUnits = Nil,
+      implName = implNames.gridTrackSizeStyle,
+      commentLines = List(
+        "The grid-auto-columns CSS property sets the size of implicitly created grid",
+        "columns, i.e. those not defined by grid-template-columns. Accepts one or more",
+        "track sizes, e.g. \"100px\" or \"minmax(100px, auto)\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-columns",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridAutoFlow",
+      domName = "grid-auto-flow",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.GridAutoFlow),
+      valueUnits = Nil,
+      implName = implNames.gridAutoFlowStyle,
+      commentLines = List(
+        "The grid-auto-flow CSS property sets how grid items that aren't explicitly placed",
+        "flow into the grid: row by row or column by column, and whether to fill earlier",
+        "holes in the grid with later items.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-flow",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridAutoRows",
+      domName = "grid-auto-rows",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.GridTrackSize),
+      valueUnits = Nil,
+      implName = implNames.gridTrackSizeStyle,
+      commentLines = List(
+        "The grid-auto-rows CSS property sets the size of implicitly created grid rows,",
+        "i.e. those not defined by grid-template-rows. Accepts one or more track sizes,",
+        "e.g. \"100px\" or \"minmax(100px, auto)\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-auto-rows",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridColumn",
+      domName = "grid-column",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-column CSS shorthand property sets a grid item's start and end column",
+        "lines, e.g. 2, \"1 / 3\", \"span 2\", or \"1 / -1\" to span all columns.",
+        "",
+        "Shorthand for grid-column-start and grid-column-end.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridColumnEnd",
+      domName = "grid-column-end",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-column-end CSS property sets the column line where a grid item ends,",
+        "e.g. 3, -1 for the last line, or \"span 2\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-end",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridColumnStart",
+      domName = "grid-column-start",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-column-start CSS property sets the column line where a grid item starts,",
+        "e.g. 2, -2 for the second to last line, or \"span 2\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column-start",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridRow",
+      domName = "grid-row",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-row CSS shorthand property sets a grid item's start and end row lines,",
+        "e.g. 2, \"1 / 3\", \"span 2\", or \"1 / -1\" to span all rows.",
+        "",
+        "Shorthand for grid-row-start and grid-row-end.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridRowEnd",
+      domName = "grid-row-end",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-row-end CSS property sets the row line where a grid item ends,",
+        "e.g. 3, -1 for the last line, or \"span 2\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-end",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridRowStart",
+      domName = "grid-row-start",
+      valueType = valueTypes.Int,
+      valueTraits = List(valueTraits.Auto_),
+      valueUnits = List(valueUnits.GridLine),
+      implName = implNames.gridLineStyle,
+      commentLines = List(
+        "The grid-row-start CSS property sets the row line where a grid item starts,",
+        "e.g. 2, -2 for the second to last line, or \"span 2\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row-start",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridTemplate",
+      domName = "grid-template",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.None_),
+      valueUnits = Nil,
+      implName = implNames.noneStyle_,
+      commentLines = List(
+        "The grid-template CSS shorthand property sets grid-template-rows,",
+        "grid-template-columns and grid-template-areas, e.g. \"auto 1fr / 200px 1fr\"",
+        "for rows, then columns.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridTemplateAreas",
+      domName = "grid-template-areas",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.None_),
+      valueUnits = Nil,
+      implName = implNames.noneStyle_,
+      commentLines = List(
+        "The grid-template-areas CSS property names areas of the grid, so that grid items",
+        "can be placed into them with grid-area. The value is one quoted string per row,",
+        "with one name per column, e.g. `\"head head\" \"nav main\"`. `.` marks an empty",
+        "cell. In Scala, a multi-line string with one row per line is easiest to read.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridTemplateColumns",
+      domName = "grid-template-columns",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.GridTemplate),
+      valueUnits = Nil,
+      implName = implNames.gridTemplateStyle,
+      commentLines = List(
+        "The grid-template-columns CSS property defines the columns of a grid, as a list",
+        "of track sizes, e.g. \"200px 1fr\" or \"repeat(auto-fill, minmax(10rem, 1fr))\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "gridTemplateRows",
+      domName = "grid-template-rows",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.GridTemplate),
+      valueUnits = Nil,
+      implName = implNames.gridTemplateStyle,
+      commentLines = List(
+        "The grid-template-rows CSS property defines the rows of a grid, as a list of",
+        "track sizes, e.g. \"auto 1fr auto\" or \"repeat(3, 100px)\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "height",
       domName = "height",
       valueType = valueTypes.String,
@@ -1939,6 +2191,40 @@ object StylePropDefs {
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content",
         "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "justifyItems",
+      domName = "justify-items",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.JustifyItems),
+      valueUnits = Nil,
+      implName = implNames.justifyItemsStyle,
+      commentLines = List(
+        "The CSS justify-items property sets the default justify-self for all of the",
+        "element's items, aligning each item inside its alignment container, e.g. its",
+        "grid area, along the inline (row) axis. It has no effect in flex layout.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-items",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "justifySelf",
+      domName = "justify-self",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.JustifySelf, valueTraits.Auto_),
+      valueUnits = Nil,
+      implName = implNames.justifySelfAutoStyle,
+      commentLines = List(
+        "The CSS justify-self property sets how an item is aligned inside its alignment",
+        "container, e.g. its grid area, along the inline (row) axis, overriding the",
+        "parent's justify-items. It has no effect on flex items.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/justify-self",
       ),
     ),
 
@@ -2831,6 +3117,57 @@ object StylePropDefs {
       ),
       docUrls = List(
         "https://developer.mozilla.org/en-US/docs/Web/CSS/perspective-origin",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "placeContent",
+      domName = "place-content",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.AlignContent),
+      valueUnits = Nil,
+      implName = implNames.alignContentStyle,
+      commentLines = List(
+        "The place-content CSS shorthand property sets align-content and justify-content.",
+        "One value sets both, two values are align-content, then justify-content,",
+        "e.g. \"center space-between\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/place-content",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "placeItems",
+      domName = "place-items",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.FlexPosition),
+      valueUnits = Nil,
+      implName = implNames.flexPositionStyle,
+      commentLines = List(
+        "The place-items CSS shorthand property sets align-items and justify-items.",
+        "One value sets both, two values are align-items, then justify-items,",
+        "e.g. \"center start\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/place-items",
+      ),
+    ),
+
+    StylePropDef(
+      scalaName = "placeSelf",
+      domName = "place-self",
+      valueType = valueTypes.String,
+      valueTraits = List(valueTraits.FlexPosition, valueTraits.Auto_),
+      valueUnits = Nil,
+      implName = implNames.flexPositionAutoStyle,
+      commentLines = List(
+        "The place-self CSS shorthand property sets align-self and justify-self.",
+        "One value sets both, two values are align-self, then justify-self,",
+        "e.g. \"center start\".",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/place-self",
       ),
     ),
 

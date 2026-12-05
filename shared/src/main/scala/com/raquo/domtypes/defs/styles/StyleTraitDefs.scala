@@ -67,31 +67,24 @@ object StyleTraitDefs {
 
     StyleTraitDef(
       scalaName = valueTraits.AlignContent,
-      extendsTraits = List(valueTraits.FlexPosition),
+      extendsTraits = List(valueTraits.ContentAlignment),
       extendsUnits = Nil,
       keywordDefGroups = OneList(
         StyleKeywordDef(
-          scalaName = "spaceBetween",
-          domName = "space-between",
+          scalaName = "baseline",
+          domName = "baseline",
           commentLines = Nil,
           docUrls = Nil,
         ),
 
         StyleKeywordDef(
-          scalaName = "spaceAround",
-          domName = "space-around",
+          scalaName = "firstBaseline",
+          domName = "first baseline",
           commentLines = Nil,
           docUrls = Nil,
         ),
 
-        StyleKeywordDef(
-          scalaName = "spaceEvenly",
-          domName = "space-evenly",
-          commentLines = Nil,
-          docUrls = Nil,
-        ),
       ),
-
     ),
 
     StyleTraitDef(
@@ -748,6 +741,77 @@ object StyleTraitDefs {
             "appears before the element is automatically balanced across all columns",
             "before the element appears.",
           ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.ContentAlignment,
+      extendsTraits = List(valueTraits.Normal_),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "flexStart",
+          domName = "flex-start",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "flexEnd",
+          domName = "flex-end",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "center",
+          domName = "center",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "start",
+          domName = "start",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "end",
+          domName = "end",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "stretch",
+          domName = "stretch",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "spaceBetween",
+          domName = "space-between",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "spaceAround",
+          domName = "space-around",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "spaceEvenly",
+          domName = "space-evenly",
+          commentLines = Nil,
           docUrls = Nil,
         ),
 
@@ -1876,6 +1940,105 @@ object StyleTraitDefs {
     ),
 
     StyleTraitDef(
+      scalaName = valueTraits.GridAutoFlow,
+      extendsTraits = Nil,
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "row",
+          domName = "row",
+          commentLines = List(
+            "Place items by filling each row in turn, adding new rows as needed.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "column",
+          domName = "column",
+          commentLines = List(
+            "Place items by filling each column in turn, adding new columns as needed.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "dense",
+          domName = "dense",
+          commentLines = List(
+            "Like row, but fill holes earlier in the grid with smaller items that come later.",
+            "This can make the visual order of items differ from their DOM order.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "rowDense",
+          domName = "row dense",
+          commentLines = List(
+            "Same as dense.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "columnDense",
+          domName = "column dense",
+          commentLines = List(
+            "Like column, but fill holes earlier in the grid with smaller items that come later.",
+            "This can make the visual order of items differ from their DOM order.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.GridTemplate,
+      extendsTraits = List(valueTraits.GridTrackSize, valueTraits.None_),
+      extendsUnits = List(valueUnits.GridTrackList),
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "subgrid",
+          domName = "subgrid",
+          commentLines = List(
+            "Use the parent grid's tracks for this axis, instead of defining new ones.",
+            "The element must itself be an item of a grid.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.GridTrackSize,
+      extendsTraits = List(valueTraits.Auto_),
+      extendsUnits = List(valueUnits.GridTrack),
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "maxContent",
+          domName = "max-content",
+          commentLines = List(
+            "The largest max-content size of the track's items, e.g. their text without wrapping.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "minContent",
+          domName = "min-content",
+          commentLines = List(
+            "The largest min-content size of the track's items, e.g. their longest word.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
       scalaName = valueTraits.Isolation,
       extendsTraits = List(valueTraits.Auto_),
       extendsUnits = Nil,
@@ -1895,7 +2058,77 @@ object StyleTraitDefs {
 
     StyleTraitDef(
       scalaName = valueTraits.JustifyContent,
-      extendsTraits = List(valueTraits.AlignContent),
+      extendsTraits = List(valueTraits.ContentAlignment),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "left",
+          domName = "left",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "right",
+          domName = "right",
+          commentLines = Nil,
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.JustifyItems,
+      extendsTraits = List(valueTraits.JustifySelf),
+      extendsUnits = Nil,
+      keywordDefGroups = OneList(
+        StyleKeywordDef(
+          scalaName = "legacy",
+          domName = "legacy",
+          commentLines = List(
+            "The initial value. Behaves like normal, unless combined with left, right",
+            "or center, e.g. legacyCenter.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "legacyLeft",
+          domName = "legacy left",
+          commentLines = List(
+            "Like left, and descendants whose justify-self is auto align left too. This",
+            "emulates the HTML align attribute.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "legacyRight",
+          domName = "legacy right",
+          commentLines = List(
+            "Like right, and descendants whose justify-self is auto align right too. This",
+            "emulates the HTML align attribute.",
+          ),
+          docUrls = Nil,
+        ),
+
+        StyleKeywordDef(
+          scalaName = "legacyCenter",
+          domName = "legacy center",
+          commentLines = List(
+            "Like center, and descendants whose justify-self is auto are centered too.",
+            "This emulates the HTML <center> element.",
+          ),
+          docUrls = Nil,
+        ),
+
+      ),
+    ),
+
+    StyleTraitDef(
+      scalaName = valueTraits.JustifySelf,
+      extendsTraits = List(valueTraits.FlexPosition),
       extendsUnits = Nil,
       keywordDefGroups = OneList(
         StyleKeywordDef(

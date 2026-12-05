@@ -76,7 +76,7 @@ class CanonicalGenerator(
     unitTraitName: String
   ): String = {
     val typeParams = unitTraitName match {
-      case "Length" => s"$derivedKeyKindAlias${lengthUnitsNumType.map(", " + _).getOrElse("")}"
+      case "Length" | "GridTrack" | "GridTrackList" => s"$derivedKeyKindAlias${lengthUnitsNumType.map(", " + _).getOrElse("")}"
       case "Color" | "TimingFunction" => s"$setterTypeAlias"
       case _ => derivedKeyKindAlias
     }
@@ -528,7 +528,7 @@ class CanonicalGenerator(
       } else Nil
     ) ++ (
       (
-        if (lengthUnitsNumType.exists(_.contains("|")) && extendsUnitTraits.exists(_.contains("Length"))) {
+        if (lengthUnitsNumType.exists(_.contains("|")) && extendsUnitTraits.exists(u => u.contains("Length") || u.contains("GridTrack"))) {
           List("", "import scala.scalajs.js.|")
         } else {
           Nil

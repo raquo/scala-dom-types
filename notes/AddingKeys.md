@@ -82,6 +82,7 @@ A style prop is typed as `StyleProp[V]`, where `V` is its `valueType`. `prop := 
 - There are two kinds of units:
   - Single-argument units take a `DSP[_]` type param and use `derivedStyle`. They become derived props: `padding.px := 12`. Examples: `Length`, `Time`, `Calc`, `Url`, `Gradient`, `Angle`.
   - Multi-argument units take a setter type param (`SSS`), require `this: StyleBuilder[SSS]`, and use `styleSetter`. They become functions that return a setter: `color.rgb(200, 100, 0)`. Examples: `Color`, `TimingFunction`. A new unit of this kind also needs to be added to the unit name match in `CanonicalGenerator.transformUnitTraitName` (**TODO:** fix this architectural wart some time).
+  - Units that extend `Length` (e.g. `GridTrack`, `GridTrackList`) need to be added to the `Length` case in `CanonicalGenerator.transformUnitTraitName`, and to the `Length` check for the `|` import in `CanonicalGenerator.generateStyleKeywordsTrait`. That way they get the same `lengthUnitsNumType` type param as `Length`. Our tests don't catch a missing entry, because they don't set `lengthUnitsNumType` (**TODO:** fix this wart too).
 
 **implName** (`implNames.*` in `StyleDefs.scala`):
 - The generator creates one protected factory method per `implName`, e.g. `lengthAutoStyle(name)`, which every prop with that `implName` is constructed with. These methods are generated, so a new `implName` only needs a name in `StyleDefs.scala`, no other code.

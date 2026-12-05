@@ -134,9 +134,21 @@ object StyleDefs {
 
     val fontWeightStyle = "fontWeightStyle"
 
+    val gridAutoFlowStyle = "gridAutoFlowStyle"
+
+    val gridLineStyle = "gridLineStyle"
+
+    val gridTemplateStyle = "gridTemplateStyle"
+
+    val gridTrackSizeStyle = "gridTrackSizeStyle"
+
     val isolationStyle = "isolationStyle"
 
     val justifyContentStyle = "justifyContentStyle"
+
+    val justifyItemsStyle = "justifyItemsStyle"
+
+    val justifySelfAutoStyle = "justifySelfAutoStyle"
 
     val lengthNormalStyle = "lengthNormalStyle"
 
@@ -280,6 +292,8 @@ object StyleDefs {
 
     val ColumnSpan_ = "ColumnSpan[_]"
 
+    val ContentAlignment = "ContentAlignment"
+
     val Cursor = "Cursor"
 
     val Direction = "Direction"
@@ -302,9 +316,19 @@ object StyleDefs {
 
     val FontWeight_ = "FontWeight[_]"
 
+    val GridAutoFlow = "GridAutoFlow"
+
+    val GridTemplate = "GridTemplate"
+
+    val GridTrackSize = "GridTrackSize"
+
     val Isolation = "Isolation"
 
     val JustifyContent = "JustifyContent"
+
+    val JustifyItems = "JustifyItems"
+
+    val JustifySelf = "JustifySelf"
 
     val ListStylePosition = "ListStylePosition"
 
@@ -377,6 +401,12 @@ object StyleDefs {
     val Color = "Color"
 
     val Length = "Length"
+
+    val GridTrack = "GridTrack"
+
+    val GridTrackList = "GridTrackList"
+
+    val GridLine = "GridLine"
 
     val Url = "Url"
 
