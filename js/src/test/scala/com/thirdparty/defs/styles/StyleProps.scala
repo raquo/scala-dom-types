@@ -1718,6 +1718,21 @@ trait StyleProps {
 
 
   /**
+    * The order CSS property sets the order to lay out an item in a flex or grid
+    * container. Items in a container are sorted by ascending order value and
+    * then by their source code order. Items not given an explicit order value
+    * are assigned the default value of 0.
+    *
+    * Note: it only affects visual order, not the order of keyboard navigation
+    * or screen readers.
+    *
+    *  - [[https://developer.mozilla.org/en-US/docs/Web/CSS/order order @ MDN]]
+    *  - [[https://css-tricks.com/snippets/css/a-guide-to-flexbox/ Guide to Flexbox @ CSS-Tricks]]
+    */
+  lazy val orderCss: StyleProp[Int | String] = intStyle("order")
+
+
+  /**
     * The orphans CSS property refers to the minimum number of lines in a block
     * container that must be left at the bottom of the page. This property is
     * normally used to control how page breaks occur.

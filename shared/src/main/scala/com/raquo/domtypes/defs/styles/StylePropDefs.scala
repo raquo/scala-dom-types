@@ -2381,6 +2381,28 @@ object StylePropDefs {
     ),
 
     StylePropDef(
+      scalaName = "orderCss",
+      domName = "order",
+      valueType = valueTypes.Int,
+      valueTraits = Nil,
+      valueUnits = Nil,
+      implName = implNames.intStyle,
+      commentLines = List(
+        "The order CSS property sets the order to lay out an item in a flex or grid",
+        "container. Items in a container are sorted by ascending order value and",
+        "then by their source code order. Items not given an explicit order value",
+        "are assigned the default value of 0.",
+        "",
+        "Note: it only affects visual order, not the order of keyboard navigation",
+        "or screen readers.",
+      ),
+      docUrls = List(
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/order",
+        "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+      ),
+    ),
+
+    StylePropDef(
       scalaName = "orphans",
       domName = "orphans",
       valueType = valueTypes.Int,
